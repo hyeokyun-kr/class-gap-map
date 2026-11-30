@@ -345,16 +345,16 @@
     const all = [...(p.history_any_days || []).flat(), ...(p.history_spans || []).flat(), pm, c.reliable_from, p.month_last].filter(Boolean);
     const lo = Math.min(...all.map(toN)), hi = Math.max(...all.map(toN)) + 1;
     const W = 640, X0 = 120, X1 = W - 10, sx = (n) => X0 + ((n - lo) / Math.max(1, hi - lo)) * (X1 - X0);
-    const bar = (sp, y, col) => (sp || []).map((r) => `<rect x="${sx(toN(r[0]))}" y="${y}" width="${Math.max(2, sx(toN(r[1]) + 1) - sx(toN(r[0])))}" height="12" rx="2" fill="${col}"/>`).join("");
+    const bar = (sp, y, col) => (sp || []).map((r) => `<rect x="${sx(toN(r[0]))}" y="${y}" width="${Math.max(2, sx(toN(r[1]) + 1) - sx(toN(r[0])))}" height="12" class="${col}"/>`).join("");
     let ticks = "";
     for (let y = Math.ceil(lo / 12); y * 12 <= hi; y++) ticks += `<line x1="${sx(y * 12)}" x2="${sx(y * 12)}" y1="14" y2="66" stroke="#E6EAEE"/><text x="${sx(y * 12) + 2}" y="78" font-size="11" fill="#7A8794">${y}</text>`;
     const px = sx(toN(pm));
     return `<svg class="timeline" viewBox="0 0 ${W} 84" role="img" aria-label="같은 조건 강좌가 공개 시간표에 있던 기간">
       ${ticks}
       <rect x="${sx(toN(c.reliable_from))}" y="16" width="${Math.max(0, sx(toN(p.month_last) + 1) - sx(toN(c.reliable_from)))}" height="48" fill="#F4F6F8"/>
-      <text x="0" y="28" font-size="12" fill="#4A5866">같은 시간대(요일 무관)</text>${bar(p.history_any_days, 18, "#BCD0EE")}
-      <text x="0" y="52" font-size="12" fill="#4A5866">제안과 같은 조건</text>${bar(p.history_spans, 42, "#1F5FBF")}
-      <line x1="${px}" x2="${px}" y1="10" y2="68" stroke="#F2C230" stroke-width="3"/><text x="${Math.min(px + 4, W - 60)}" y="11" font-size="11" fill="#6B5200">제안</text>
+      <text x="0" y="28" font-size="12" fill="#4A5866">같은 시간대(요일 무관)</text>${bar(p.history_any_days, 18, "tl-any")}
+      <text x="0" y="52" font-size="12" fill="#4A5866">제안과 같은 조건</text>${bar(p.history_spans, 42, "tl-same")}
+      <line x1="${px}" x2="${px}" y1="10" y2="68" class="tl-prop" stroke-width="3"/><text x="${Math.min(px + 4, W - 60)}" y="11" font-size="11" fill="#6B5200">제안</text>
     </svg><p class="hint tl-note">회색 영역은 비교 기준 기간(${ym(c.reliable_from)}~${ym(p.month_last)}), 노란 선은 제안월입니다.</p>
     <table class="mini tl-text"><tbody><tr><th>제안월</th><td>${ym(pm)}</td></tr><tr><th>비교 기준 기간</th><td>${ym(c.reliable_from)}~${ym(p.month_last)}</td></tr><tr><th>같은 시간대(요일 무관)</th><td>${spansTxt(p.history_any_days) || "없음"}</td></tr><tr><th>제안과 같은 조건</th><td>${spansTxt(p.history_spans) || "없음"}</td></tr></tbody></table>`;
   }
@@ -367,7 +367,7 @@
     const themes = {};
     PROPS.forEach((p) => { (themes[p.theme] = themes[p.theme] || []).push(p); });
     const order = Object.entries(themes).sort((a, b) => b[1].length - a[1].length);
-    const heat = (k, mx) => `<span class="heat" style="background:${k ? `rgba(255,216,77,${0.25 + 0.75 * (k / mx)})` : "transparent"};color:${k ? "#4A3A00" : "#636D7A"}">${k}</span>`;
+    const heat = (k, mx) => `<span class="heat" style="--k:${k ? Math.round(25 + 75 * (k / mx)) : 0}%;color:${k ? "var(--ask-ink)" : "var(--ink-3)"}">${k}</span>`;
     const mx = Math.max(...order.flatMap(([, ps]) => CEN.map((c) => ps.filter((p) => p.center === c.name).length)));
     const adopted = PROPS.filter((p) => p.state === "추진완료");
     let h = `<p class="ov-lead">제안 ${n}건 중 ${link.length}건을 공개 시간표와 대조했습니다.</p>`;
