@@ -117,6 +117,10 @@ def level_ok(v, level):
 
 
 def _match_one(v, c, use_days, use_time):
+    # 대안 안의 '여러 개 중 하나'(예: 저녁 또는 새벽, 화목 또는 월수금)
+    if c.get("any"):
+        rest = {k: x for k, x in c.items() if k != "any"}
+        return any(_match_one(v, {**rest, **sub}, use_days, use_time) for sub in c["any"])
     if v["group"] not in c["groups"]: return False
     if c.get("keyword") and not re.search(c["keyword"], v["name"] + " " + v["sport"]): return False
     if c.get("regular") and v.get("seasonal"): return False

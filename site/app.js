@@ -84,8 +84,10 @@
     return true;
   }
   function propHits(p, band, day, hour) {
-    if (p.alts) { const base = { ...p }; delete base.alts; return p.alts.some((a) => condHits({ ...base, ...a, groups: a.groups || p.groups }, band, day, hour)); }
-    return condHits(p, band, day, hour);
+    const base = { ...p }; delete base.alts;
+    const conds = p.alts ? p.alts.map((a) => ({ ...base, ...a, groups: a.groups || p.groups })) : [p];
+    // 대안 안의 '여러 개 중 하나'(any)를 풀어서 본다
+    return conds.flatMap((c) => (c.any ? c.any.map((x) => { const y = { ...c, ...x }; delete y.any; return y; }) : [c])).some((c) => condHits(c, band, day, hour));
   }
   function propsFor(band, day, hour) {
     return PROPS.filter((p) => p.linkable && p.mode !== "change" && (st.center === "all" || p.center === cname(+st.center)) && propTargetOk(p) && propHits(p, band, day, hour));
@@ -145,7 +147,8 @@
     const now = nowAt(d, h), past = pastAt(d, h);
     const band = bandOf(h);
     const asksBand = propsFor(band, d);
-    const exact = (p) => (p.hours || []).length || p.t0_range || (p.alts || []).some((a) => a.t0_range || (a.hours || []).length);
+    const exactC = (a) => a.t0_range || (a.hours || []).length || (a.any || []).some(exactC);
+    const exact = (p) => (p.hours || []).length || p.t0_range || (p.alts || []).some(exactC);
     const asks = asksBand.filter((p) => exact(p) && propHits(p, band, d, h));
     const asksWide = asksBand.filter((p) => !exact(p));
     const sameHourOther = DAYS.map((_, dd) => dd).filter((dd) => dd !== d && nowAt(dd, h).length).map((dd) => DAYS[dd]);
