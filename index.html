@@ -5,51 +5,45 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>강좌 빈칸 지도</title>
 <meta name="description" content="한국체육산업개발 스포츠센터 4곳의 공개 강좌 시간표와 시민 제안을 맞춰 보는 도구">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://spoqa.github.io/spoqa-han-sans/css/SpoqaHanSansNeo.css">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header class="top">
   <div class="wrap top-in">
-    <div class="brand">
-      <h1>강좌 빈칸 지도</h1>
-      <p class="lede">한국체육산업개발 스포츠센터 4곳의 공개 강좌 시간표와 시민 제안을 한 화면에서 맞춰 봅니다.</p>
-    </div>
+    <h1 class="title">강좌 빈칸 지도</h1>
+    <p class="lede">스포츠센터 4곳의 공개 강좌 시간표와 시민 제안</p>
     <nav class="tabs" aria-label="화면">
-      <button class="tab" data-view="find" aria-current="page">시간표 찾기</button>
+      <button class="tab" data-view="find" aria-current="page">시간표</button>
       <button class="tab" data-view="review">제안 검토</button>
-      <button class="tab" data-view="overview">한눈에 보기</button>
+      <button class="tab" data-view="overview">통계</button>
     </nav>
   </div>
 </header>
 
-<main class="wrap">
-  <!-- 1. 시간표 찾기 -->
+<main>
+  <!-- 1. 시간표 -->
   <section id="view-find" class="view">
-    <form class="ask" onsubmit="return false">
-      <label class="ask-part"><span class="sr">종목</span><select id="q-group"></select></label>
-      <span class="ask-word">을(를)</span>
-      <label class="ask-part"><span class="sr">센터</span><select id="q-center"></select></label>
-      <span class="ask-word">에서 배우고 싶어요.</span>
-      <span class="ask-word ask-soft">대상</span>
-      <label class="ask-part"><span class="sr">대상</span><select id="q-target">
-        <option value="">누구나</option><option value="성인">성인</option><option value="초등">어린이·청소년</option><option value="시니어">어르신</option>
-      </select></label>
-    </form>
-    <div class="presets" id="presets" aria-label="예시"></div>
-
-    <div class="find-grid">
+    <div class="filters">
+      <form class="wrap filter-in" onsubmit="return false">
+        <label class="f f-center"><span>센터</span><select id="q-center"></select></label>
+        <label class="f"><span>종목</span><select id="q-group"></select></label>
+        <label class="f"><span>대상</span><select id="q-target">
+          <option value="">전체</option><option value="성인">성인</option><option value="초등">어린이·청소년</option><option value="시니어">어르신</option>
+        </select></label>
+        <p class="presets" id="presets"></p>
+      </form>
+    </div>
+    <div class="wrap find-grid">
       <div class="board-wrap">
-        <div class="board-head">
-          <p id="board-caption" class="caption"></p>
-          <ul class="legend">
-            <li><i class="sw sw-now"></i>최근 공개 시간표에 있음</li>
-            <li><i class="sw sw-past"></i>예전에만 있었음</li>
-            <li><i class="sw sw-none"></i>확인한 기간 동안 없음</li>
-            <li><i class="sw sw-ask"></i>그 시간대를 바란 제안</li>
-          </ul>
-        </div>
-        <div id="board" class="board" role="grid" aria-label="요일별 시간표"></div>
+        <div id="board-caption" class="caption"></div>
+        <div class="tt-scroll"><table id="board" class="tt" aria-label="요일별 강좌 시간표"></table></div>
+        <ul class="legend">
+          <li><i class="sw sw-now"></i>최근 공개 시간표에 있음</li>
+          <li><i class="sw sw-past"></i>과거 시간표에만 있음</li>
+          <li><i class="sw sw-none"></i>확인 기간 내 강좌 없음</li>
+          <li><i class="sw sw-ask"></i>시간대 제안</li>
+        </ul>
       </div>
       <aside id="cell" class="cell-panel" aria-live="polite"></aside>
     </div>
@@ -57,21 +51,23 @@
 
   <!-- 2. 제안 검토 -->
   <section id="view-review" class="view" hidden>
-    <div class="review-tools">
-      <select id="r-center" aria-label="센터로 거르기"></select>
-      <select id="r-state" aria-label="처리상태로 거르기"></select>
-      <select id="r-verdict" aria-label="근거 판정으로 거르기"></select>
-      <input id="r-search" type="search" placeholder="제목으로 찾기" aria-label="제목으로 찾기">
+    <div class="filters">
+      <div class="wrap filter-in">
+        <label class="f"><span>센터</span><select id="r-center"></select></label>
+        <label class="f"><span>처리상태</span><select id="r-state"></select></label>
+        <label class="f f-wide"><span>시간표 대조 결과</span><select id="r-verdict"></select></label>
+        <label class="f f-grow f-wide"><span>제목 검색</span><input id="r-search" type="search" placeholder="검색어 입력"></label>
+      </div>
     </div>
-    <div class="review-grid">
-      <ol id="r-list" class="r-list"></ol>
+    <div class="wrap review-grid">
+      <p class="hint r-hint">제목을 선택하면 아래에 검토 결과가 표시됩니다.</p><div class="r-wrap"><table class="r-list" aria-label="제안 목록"><thead><tr><th>제목</th><th class="hide-s">센터</th><th class="hide-s">제안일</th><th>대조 결과</th></tr></thead><tbody id="r-list"></tbody></table></div>
       <article id="memo" class="memo" aria-live="polite"></article>
     </div>
   </section>
 
-  <!-- 3. 한눈에 보기 -->
+  <!-- 3. 통계 -->
   <section id="view-overview" class="view" hidden>
-    <div id="ov"></div>
+    <div class="wrap" id="ov"></div>
   </section>
 </main>
 
