@@ -56,7 +56,8 @@ props = [{k: m.get(k) for k in keep if k in m} for m in M]
 meta = dict(
     built=datetime.date.today().isoformat(),
     centers=[dict(name=c, last=LAST[c], reliable_from=(REL[c][0] if REL[c] else None), dataset=DSID[c], dataset_title=DSTITLE[c]) for c in CENTERS],
-    groups=[g for g, _ in Counter(c[1] for c in classes).most_common()],
+    # 지금 강좌가 있는 종목(많은 순) 뒤에, 예전에만 있던 종목도 고를 수 있게 붙인다
+    groups=[g for g, _ in Counter(c[1] for c in classes).most_common()] + sorted({x[1] for x in slots} - {c[1] for c in classes}),
     proposal_states=Counter(p["state"] for p in P),
     n_proposals=len(P),
     proposal_years=dict(sorted(Counter(p["date"][:4] for p in P).items())),

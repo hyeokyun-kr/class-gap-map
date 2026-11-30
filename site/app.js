@@ -29,7 +29,7 @@
     const s = new Set(t || []);
     const kidsOnly = s.size > 0 && [...s].every((x) => KIDS.has(x));
     if (want === "성인" || want === "시니어") return !kidsOnly;
-    if (want === "초등") return [...s].some((x) => KIDS.has(x));
+    if (want === "초등") return [...s].some((x) => x !== "유아" && KIDS.has(x));
     return true;
   }
 
@@ -94,7 +94,7 @@
   function renderFind() {
     const cTxt = st.center === "all" ? "4개 센터" : cname(+st.center);
     const lasts = (st.center === "all" ? CEN : [CEN[+st.center]]).map((c) => `${c.name} ${ym(c.last)}`).join(", ");
-    $("#board-caption").textContent = `${cTxt} ${st.group} 강좌의 시작 시각을 요일별로 놓았습니다. 공개 시간표 기준월: ${lasts}`;
+    $("#board-caption").textContent = `${cTxt} ${st.group} 강좌의 시작 시각을 요일별로 놓았습니다. 파란 칸은 센터가 가장 최근에 공개한 시간표(기준월: ${lasts}) 기준이며, 지금 접수 중인지와 수강 자격은 센터 안내에서 확인해야 합니다.${st.target === "성인" || st.target === "시니어" ? " '성인·어르신'은 어린이·청소년 전용반만 뺀 결과로, 대상이 적혀 있지 않은 강좌도 들어 있습니다." : ""}`;
     let html = `<div></div>` + DAYS.map((d, i) => `<div class="bh${i > 4 ? " we" : ""}">${d}</div>`).join("");
     const wk = propsFor("주말").length;
     html += `<div class="ask-col">${wk ? `<button class="ask-chip" data-band="주말">주말 ${wk}</button>` : ""}</div>`;
@@ -131,6 +131,7 @@
     const c = e.target.closest(".c"); const chip = e.target.closest(".ask-chip");
     if (c) { st.sel = { d: +c.dataset.d, h: +c.dataset.h }; st.band = null; $("#board").querySelectorAll(".c").forEach((x) => x.setAttribute("aria-selected", x === c)); renderCell(st.sel.d, st.sel.h); }
     if (chip) { st.band = chip.dataset.band; renderBand(st.band); }
+    if ((c || chip) && window.innerWidth < 900) $("#cell").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   function classLine(c) {
@@ -153,9 +154,9 @@
     const ds = DESC.filter((x) => x.group === st.group && inCenter(x.ci));
     if (ds.length) html += `<details class="desc"><summary>센터가 소개하는 ${esc(st.group)} 강좌 ${ds.length}개</summary><ul class="list">${ds.slice(0, 6).map((x) => `<li><span class="who">${esc(x.name)}</span> <span class="meta">${esc(cname(x.ci))}</span>${esc(x.text)}</li>`).join("")}</ul></details>`;
     if (now.length) {
-      html += `<span class="verdict v-now">지금 시간표에 ${now.length}개 있어요</span><ul class="list">${now.slice(0, 12).map(classLine).join("")}</ul>`;
+      html += `<span class="verdict v-now">최근 공개 시간표에 ${now.length}개 있어요</span><ul class="list">${now.slice(0, 12).map(classLine).join("")}</ul>`;
     } else {
-      html += `<span class="verdict ${past.length ? "v-past" : "v-none"}">${past.length ? "지금은 없고, 예전에 있었어요" : "자료 기간 동안 한 번도 없었어요"}</span>`;
+      html += `<span class="verdict ${past.length ? "v-past" : "v-none"}">${past.length ? "최근 시간표엔 없고, 예전에 있었어요" : "확인한 기간 동안 공개 시간표에 없었어요"}</span>`;
       if (past.length) {
         html += `<ul class="list">${past.slice(0, 8).map((s) => `<li><span class="who">${esc(cname(s.ci))}</span> ${hhmm(s.t0)} ${esc(s.days)}<span class="meta">${esc(s.name)} · ${s.runs.map((r) => `${ym(r[0])}~${ym(r[1])}`).join(", ")}${s.closed ? " · 강좌명에 '폐강' 표시" : ""}</span></li>`).join("")}</ul>`;
       } else {
@@ -169,9 +170,10 @@
         html += `</ul>`;
       }
     }
-    html += `<h3>${h}시를 콕 집어 바란 제안 ${asks.length}건</h3>`;
+    html += `<h3>바라는 시각에 ${h}시대가 들어간 제안 ${asks.length}건</h3>`;
     html += asks.length ? `<ul class="list">${asks.slice(0, 8).map(propLine).join("")}</ul>` : `<p class="hint">이 시각을 적은 제안은 없습니다.</p>`;
-    if (asksWide.length) html += `<h3>'${band}' 시간대 전체를 바란 제안 ${asksWide.length}건</h3><ul class="list">${asksWide.slice(0, 8).map(propLine).join("")}</ul>`;
+    if (asksWide.length) html += `<h3>시각 없이 '${band}'만 적은 제안 ${asksWide.length}건</h3><ul class="list">${asksWide.slice(0, 8).map(propLine).join("")}</ul>`;
+    html += `<p class="hint">제안 수는 게시글 수입니다. 예상 수강 인원이 아닙니다.</p>`;
     if (!now.length) {
       const opts = st.center === "all" ? CEN.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("") : "";
       html += `<h3>근거를 붙여 제안하기</h3>`;
@@ -182,7 +184,7 @@
     $("#make-draft")?.addEventListener("click", () => {
       const ci = st.center === "all" ? +$("#draft-center").value : +st.center;
       const txt = draftText(ci, d, h);
-      $("#draft-box").innerHTML = `<textarea class="draft" id="draft">${esc(txt)}</textarea>
+      $("#draft-box").innerHTML = `<textarea class="draft" id="draft" aria-label="만든 제안 글(고쳐 쓸 수 있음)">${esc(txt)}</textarea>
         <div class="btn-row"><button class="btn btn-line" id="copy-draft" type="button">글 복사</button><a class="btn btn-line" href="${BOARD_URL}" target="_blank" rel="noopener">기관 제안 게시판 열기</a></div>
         <p class="hint">복사한 글을 기관 '프로그램운영제안' 게시판에 붙여 넣으면 됩니다. 이 도구는 글을 대신 올리지 않습니다.</p>`;
       const ta = $("#draft"); ta.style.height = ta.scrollHeight + 4 + "px";
@@ -205,8 +207,8 @@
     if (past.length) L.push(`- 이 시간대에는 예전에 ${past.map((s) => `'${s.name}'(${s.runs.map((r) => `${ym(r[0])}~${ym(r[1])}`).join(", ")})`).join(", ")}이 있었습니다.`);
     else L.push(`- 공개 자료로 확인한 기간(${ym(c.reliable_from)}~${ym(c.last)}) 동안 이 시간대에 같은 종목 강좌는 없었습니다.`);
     if (keep) L.push(`- 같은 ${h}시대에 ${keep.days} 반('${keep.name}')은 ${ym(keep.runs[keep.runs.length - 1][0])}부터 ${ym(c.last)}까지 이어지고 있습니다. 다른 요일에도 같은 시간대 수요가 있을 수 있습니다.`);
-    if (asks.length) L.push(`- 이 게시판에 같은 종목의 ${bandOf(h)} 시간대를 바란 제안이 ${asks.length}건 있었습니다(가장 최근 ${asks[0].date}).`);
-    if (others.length) L.push(`- 다른 센터에는 같은 요일·시간대 강좌가 있습니다: ${others.map(([i, xs]) => `${CEN[i].name} ${xs.length}개`).join(", ")}.`);
+    if (asks.length) L.push(`- 이 게시판에 같은 종목의 ${DAYS[d]}요일 ${bandOf(h)} 시간대를 바란 제안 글이 ${asks.length}건 있었습니다(가장 최근 ${asks[0].date}).`);
+    if (others.length) L.push(`- 다른 센터에는 같은 요일·시간대 강좌가 있습니다: ${others.map(([i, xs]) => `${CEN[i].name} ${xs.length}개(${ym(CEN[i].last)} 시간표)`).join(", ")}.`);
     L.push("");
     L.push(`근거: 한국체육산업개발주식회사_${c.dataset_title}(공공데이터포털 ${c.dataset}), 프로그램운영제안 게시판 공개 목록. '강좌 빈칸 지도'로 정리함.`);
     return L.join("\n");
@@ -223,15 +225,17 @@
   });
 
   function copy(text, btn, done) {
-    const ok = () => { const t = btn.textContent; btn.textContent = done; setTimeout(() => (btn.textContent = t), 1600); };
-    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, () => fallback());
+    const show = (msg) => { const t = btn.dataset.label || btn.textContent; btn.dataset.label = t; btn.textContent = msg; setTimeout(() => (btn.textContent = t), 2400); };
+    const ok = () => show(done);
+    const fail = () => show("복사가 막혔어요 — 글을 직접 선택해 복사해 주세요");
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, () => fallback());
     else fallback();
-    function fallback() { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (_) {} ta.remove(); }
+    function fallback() { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); let r = false; try { r = document.execCommand("copy"); } catch (_) { r = false; } ta.remove(); r ? ok() : fail(); }
   }
 
   /* ---------------- 2. 제안 검토 ---------------- */
   const VERDICT_CLASS = { "제안 뒤 새로 생긴 강좌 있음": "v-new", "자료 기간 내내 공개 시간표에 없음": "v-none", "지금은 없음 · 예전에 있었음": "v-past", "제안 때 이미 같은 조건 강좌 있음": "v-now", "지금은 같은 조건 강좌 있음": "v-now", "제안 때 있었고 지금은 없음": "v-past", "바꿔 달라는 강좌가 지금도 그대로": "v-none", "바꿔 달라는 조건의 강좌가 지금은 없음": "v-new", "그 조건의 강좌가 자료에 없음": "v-past", "공개 자료로 확인할 수 없는 제안": "v-past", "요청한 반 중 일부만 지금 있음": "v-past" };
-  const VERDICT_LABEL = { "제안 뒤 새로 생긴 강좌 있음": "제안 뒤 새 강좌가 보임", "자료 기간 내내 공개 시간표에 없음": "자료 기간 내내 없음", "지금은 없음 · 예전에 있었음": "예전에만 있었음", "제안 때 이미 같은 조건 강좌 있음": "제안 때 이미 있었음", "지금은 같은 조건 강좌 있음": "지금은 있음", "제안 때 있었고 지금은 없음": "제안 때 있었고 지금은 없음", "바꿔 달라는 강좌가 지금도 그대로": "바꿔 달라는 강좌가 지금도 그대로", "바꿔 달라는 조건의 강좌가 지금은 없음": "바꿔 달라는 강좌가 지금은 없음", "그 조건의 강좌가 자료에 없음": "그 조건의 강좌가 자료에 없음", "공개 자료로 확인할 수 없는 제안": "공개 자료로 확인 불가", "요청한 반 중 일부만 지금 있음": "요청한 반 중 일부만 있음", "강좌 시간표로 확인할 수 없는 제안": "시설·운영 제안", "종목 자료 없음": "공개 자료에 없는 종목" };
+  const VERDICT_LABEL = { "제안 뒤 새로 생긴 강좌 있음": "제안 뒤 새 강좌가 보임", "자료 기간 내내 공개 시간표에 없음": "확인한 기간 내내 없음", "지금은 없음 · 예전에 있었음": "예전에만 있었음", "제안 때 이미 같은 조건 강좌 있음": "제안 때 이미 있었음", "지금은 같은 조건 강좌 있음": "최근 시간표에 있음", "제안 때 있었고 지금은 없음": "제안 때 있었고 지금은 없음", "바꿔 달라는 강좌가 지금도 그대로": "바꿔 달라는 강좌가 지금도 그대로", "바꿔 달라는 조건의 강좌가 지금은 없음": "바꿔 달라는 강좌가 지금은 없음", "그 조건의 강좌가 자료에 없음": "그 조건의 강좌가 자료에 없음", "공개 자료로 확인할 수 없는 제안": "공개 자료로 확인 불가", "요청한 반 중 일부만 지금 있음": "요청한 반 중 일부만 있음", "강좌 시간표로 확인할 수 없는 제안": "시설·운영 제안", "종목 자료 없음": "공개 자료에 없는 종목" };
   const rc = $("#r-center"), rs = $("#r-state"), rv = $("#r-verdict"), rq = $("#r-search");
   rc.innerHTML = `<option value="">센터 전체</option>` + CEN.map((c) => `<option>${esc(c.name)}</option>`).join("");
   rs.innerHTML = `<option value="">처리상태 전체</option>` + ["논의중", "논의완료", "추진완료"].map((s) => `<option>${s}</option>`).join("");
@@ -242,6 +246,7 @@
   function renderList() {
     const q = rq.value.trim();
     const xs = PROPS.filter((p) => (!rc.value || p.center === rc.value) && (!rs.value || p.state === rs.value) && (!rv.value || p.verdict === rv.value) && (!q || p.title.includes(q)));
+    if (!xs.length && curId != null) $("#memo").innerHTML = `<p class="hint">거르기 조건에 맞는 제안이 없습니다.</p>`;
     $("#r-list").innerHTML = xs.map((p) => `<li><button type="button" data-id="${p.id}" aria-current="${p.id === curId}"><span class="r-title">${esc(p.title)}</span><span class="r-meta">${esc(p.center)} · ${p.date} · ${esc(p.state)} <span class="tag ${VERDICT_CLASS[p.verdict] || "v-past"}">${esc(VERDICT_LABEL[p.verdict] || p.verdict)}</span></span></button></li>`).join("") || `<li><p class="hint" style="padding:12px 14px">조건에 맞는 제안이 없습니다. 거르기 조건을 풀어 보세요.</p></li>`;
   }
   $("#r-list").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) selectProp(+b.dataset.id); });
@@ -288,18 +293,18 @@
     const facts = [];
     if (p.linkable && p.month_last) {
       if (p.reliable_at_proposal === false) facts.push(["자료 주의", `${esc(p.center)} 공개 자료는 ${ym(c.reliable_from)}부터 촘촘합니다. 제안 당시(${ym(p.month_at_proposal)}) 시간표는 일부만 확인됩니다.`]);
-      if (p.after_cutoff) facts.push(["제안 당시", `제안한 달(${ym(p.date.slice(0, 7))})의 공개 시간표는 아직 자료에 없습니다. 아래 '지금'이 가장 최근 자료입니다.`]);
+      if (p.after_cutoff) facts.push(["제안 당시", `제안한 달(${ym(p.date.slice(0, 7))})의 공개 시간표는 아직 자료에 없어 확인할 수 없습니다. 아래 '최근 공개 시간표'는 제안보다 앞선 달입니다.`]);
       else facts.push([`제안 당시 (${ym(p.month_at_proposal)} 공개 시간표)`, p.n_at_proposal ? `같은 조건 강좌 ${p.n_at_proposal}개: ${p.at_proposal.slice(0, 4).map(cBrief).join(", ")}` : "같은 조건 강좌 없음"]);
-      facts.push([`지금 (${ym(p.month_last)} 공개 시간표)`, p.n_now ? `같은 조건 강좌 ${p.n_now}개: ${p.now.slice(0, 4).map(cBrief).join(", ")}` : `같은 조건 강좌 없음 (같은 종목 전체로는 ${p.group_now}개)`]);
+      facts.push([`최근 공개 시간표 (${ym(p.month_last)})`, p.n_now ? `같은 조건 강좌 ${p.n_now}개: ${p.now.slice(0, 4).map(cBrief).join(", ")}` : `같은 조건 강좌 없음 (같은 종목 전체로는 ${p.group_now}개)`]);
       if ((p.same_time_other_days || []).length) facts.push(["같은 시간대, 다른 요일", p.same_time_other_days.slice(0, 4).map(cBrief).join(", ") + (p.n_months_any_days ? `. 요일을 따지지 않으면 이 시간대 ${esc((p.groups || [])[0])} 강좌는 ${spansTxt(p.history_any_days)} 동안 있었습니다(${p.n_months_any_days}개월).` : "")]);
-      facts.push(["같은 조건 강좌가 있던 기간", (p.history_spans || []).length ? spansTxt(p.history_spans) + ((p.closed_months || []).length ? `. 강좌명에 '폐강' 표시: ${ym(p.closed_months[0])}${p.closed_months.length > 1 ? ` 외 ${p.closed_months.length - 1}개월` : ""}` : "") : `자료 기간(${ym(c.reliable_from)}~${ym(p.month_last)}) 동안 없음`]);
+      facts.push(["같은 조건 강좌가 있던 기간", (p.history_spans || []).length ? spansTxt(p.history_spans) + ((p.closed_months || []).length ? `. 강좌명에 '폐강' 표시: ${ym(p.closed_months[0])}${p.closed_months.length > 1 ? ` 외 ${p.closed_months.length - 1}개월` : ""}` : "") : `확인한 기간(${ym(c.reliable_from)}~${ym(p.month_last)}) 동안 없음`]);
       if ((p.after_new || []).length) facts.push(["제안 뒤 새로 보인 강좌", p.after_new.slice(0, 4).map((a) => `${ym(a.month)} ${cBrief(a)}${a.until && a.until !== a.month ? ` → ${ym(a.until)}까지 공개 시간표 목록에 매달 올라 있음` : " (그달 목록에만 있음)"}${a.data_start ? " (자료가 이 달부터 촘촘해 실제 개설 시점은 더 이를 수 있음)" : ""}`).join(", ")]);
       if (p.alt_counts && p.alts_label) {
         const names = p.alts_label.split(" / ");
         facts.push(["대안별 지금 강좌 수", p.alt_counts.map((x, i) => `${esc((names[i] || "대안 " + (i + 1)).replace(/ 중 하나$/, ""))} ${x.n_now}개`).join(" · ")]);
       }
       const oth = Object.entries(p.others || {}).filter(([, v]) => v.n);
-      facts.push(["다른 센터", oth.length ? oth.map(([k, v]) => `${esc(k)} ${v.n}개(${ym(v.month)})`).join(", ") : "다른 센터에도 같은 조건 강좌 없음"]);
+      facts.push(["다른 센터", oth.length ? oth.map(([k, v]) => `${esc(k)} ${v.n}개(${ym(v.month)}${k === "올림픽공원스포츠센터" ? ", 종료일 추정 적용" : ""})`).join(", ") : "다른 센터에도 같은 조건 강좌 없음"]);
     } else {
       facts.push(["강좌 시간표 대조", p.verdict === "종목 자료 없음" ? "공개 강좌 자료에 이 종목이 없습니다." : p.verdict === "공개 자료로 확인할 수 없는 제안" ? "강좌 자료만으로는 제안한 프로그램과 같은 강좌인지 가릴 수 없습니다." + (p.note ? ` (${esc(p.note)})` : "") : "시설·등록 방식·운영에 관한 제안이라 강좌 시간표로 확인할 수 없습니다."]);
     }
@@ -360,29 +365,30 @@
     h += `<p class="ov-sub">${ym(PROPS[PROPS.length - 1].date.slice(0, 7))}부터 ${ym(PROPS[0].date.slice(0, 7))}까지 '프로그램운영제안' 게시판에 올라온 제안을 사람이 읽고 종목·요일·시간대·대상을 뽑은 뒤, 4개 센터 공개 강좌 자료와 맞췄습니다. 판정은 공개 시간표에 무엇이 있었는지만 말하며, 수요의 크기를 추정하지 않습니다.</p>`;
     h += `<div class="flow">
       <div><b>${n}</b><span>게시판 제안 (논의완료 ${states["논의완료"] || 0} · 논의중 ${states["논의중"] || 0} · 추진완료 ${states["추진완료"] || 0})</span></div>
-      <div><b>${vc("자료 기간 내내 공개 시간표에 없음")}</b><span>제안한 조건의 강좌가 자료 기간 내내 공개 시간표에 없음</span></div>
+      <div><b>${vc("자료 기간 내내 공개 시간표에 없음")}</b><span>제안한 조건의 강좌가 확인한 기간 내내 공개 시간표에 없음</span></div>
       <div><b>${vc("제안 뒤 새로 생긴 강좌 있음")}</b><span>제안 뒤 같은 조건 강좌가 새로 보임 (인과는 따지지 않음)</span></div>
-      <div class="zero"><b>0</b><span>게시판에서 '선호도조사' 단계로 표시된 제안 (답변에 설문·가접수 언급은 있음)</span></div></div>`;
-    h += `<h2 class="ov-h">무엇을 바랐나: 제안 묶음 × 센터</h2><p class="ov-p">같은 바람이 여러 번 올라온 곳이 진하게 표시됩니다. '직장인 저녁반'과 '수영 입문반 부족'이 가장 많습니다.</p>`;
-    h += `<table class="t"><thead><tr><th>제안 묶음</th>${CEN.map((c) => `<th>${esc(c.name)}</th>`).join("")}<th>합계</th><th>자료 기간 내내 없음</th></tr></thead><tbody>`;
+      <div><b>${vc("지금은 없음 · 예전에 있었음")}</b><span>예전엔 같은 조건 강좌가 있었으나 최근 공개 시간표엔 없음</span></div></div>`;
+    h += `<h2 class="ov-h">무엇을 바랐나: 제안 묶음 × 센터</h2><p class="ov-p">같은 바람이 여러 번 올라온 곳이 진하게 표시됩니다. 가장 많은 묶음은 ${order.slice(0, 3).map(([t, ps]) => `'${esc(t)}'(${ps.length}건)`).join(", ")}입니다. 숫자는 게시글 수입니다.</p>`;
+    h += `<div class="t-wrap"><table class="t"><thead><tr><th>제안 묶음</th>${CEN.map((c) => `<th>${esc(c.name)}</th>`).join("")}<th>합계</th><th>확인한 기간 내내 없음</th></tr></thead><tbody>`;
     order.forEach(([t, ps]) => {
       h += `<tr><td>${esc(t)}</td>${CEN.map((c) => `<td>${heat(ps.filter((p) => p.center === c.name).length, mx)}</td>`).join("")}<td class="n">${ps.length}</td><td class="n">${ps.filter((p) => p.verdict === "자료 기간 내내 공개 시간표에 없음").length || ""}</td></tr>`;
     });
-    h += `</tbody></table>`;
-    h += `<h2 class="ov-h">제안이 강좌가 된 기록</h2><p class="ov-p">게시판에서 '추진완료'로 표시된 ${adopted.length}건을 공개 강좌 자료로 따라가 봤습니다. 공개 자료로 개설과 이후 유지가 확인되면, 제안이 실제 수요를 짚었다는 간접 근거가 됩니다.</p>`;
-    h += `<table class="t"><thead><tr><th>제안</th><th>센터 · 제안일</th><th>공개 자료에서 확인한 것</th></tr></thead><tbody>`;
+    h += `</tbody></table></div>`;
+    h += `<h2 class="ov-h">추진완료 제안과 공개 시간표 기록</h2><p class="ov-p">게시판에서 '추진완료'로 표시된 ${adopted.length}건에 대해, 제안 뒤 공개 시간표에 대응하는 강좌가 올라왔는지 찾아봤습니다. 시간표 목록에 오른 달과 이어진 기간만 확인하며, 제안 때문에 개설됐는지는 기관 답변으로만 알 수 있습니다.</p>`;
+    h += `<div class="t-wrap"><table class="t"><thead><tr><th>제안</th><th>센터 · 제안일</th><th>공개 자료에서 확인한 것</th></tr></thead><tbody>`;
     adopted.forEach((p) => {
       const a = (p.after_new || [])[0];
       const txt = a ? `${ym(a.month)} '${esc(a.name)}' ${esc(a.time)} ${esc(a.days)}가 시간표에 나타남${a.until && a.until !== a.month ? `, ${ym(a.until)}까지 공개 시간표 목록에 매달 올라 있음` : ", 그달 목록에만 있음"}${a.data_start ? " (자료 시작 시점이라 실제 개설은 더 이를 수 있음)" : ""}` : (p.n_now ? `지금 같은 조건 강좌 ${p.n_now}개 (제안 전부터 있던 시간대 포함)` : "공개 자료에서 확인되지 않음(방학 특강 등 단기 강좌일 수 있음)");
       h += `<tr><td><a href="#" data-goto="${p.id}">${esc(p.title)}</a></td><td>${esc(p.center)}<br><span style="color:var(--ink-3)">${p.date}</span></td><td>${txt}</td></tr>`;
     });
-    h += `</tbody></table>`;
+    h += `</tbody></table></div>`;
     h += `<h2 class="ov-h">자료 기준과 한계</h2><ul class="notes">
       ${CEN.map((c) => `<li>${esc(c.name)}: 공개 시간표 기준월 ${ym(c.last)}, 자료가 촘촘한 시작 ${ym(c.reliable_from)} (공공데이터포털 ${c.dataset})</li>`).join("")}
       <li>강좌 자료에는 정원만 있고 실제 수강 인원·대기 인원은 없습니다. '있다/없다/예전에 있었다'만 판단합니다.</li>
       <li>올림픽공원스포츠센터 자료는 종목별로 몇 달에 한 번 묶음으로 올라오고, 2,137행 중 1,344행의 종료일이 9999-12-31로 열려 있습니다. 종료일이 열린 판은 같은 종목 묶음이 다음에 올라온 달의 직전 달에 끝난 것으로 보고(추정), 종료일이 적힌 판은 그 날짜를 그대로 씁니다.</li>
       <li>강좌명에 '폐강'이 붙은 판은 공개 목록에는 올랐지만 운영되지 않은 것으로 보고 '있음' 수에서 뺐습니다.</li>
-      <li>대상 조건에서 '성인·어르신'은 성인 전용반만이 아니라 '미성년 전용이 아닌 강좌'를 뜻합니다. 대상 칸이 비어 있는 강좌는 누구나 들을 수 있다고 단정하지 않습니다.</li>
+      <li>대상 조건에서 '성인·어르신'은 성인 전용반만이 아니라 '미성년 전용이 아닌 강좌'를 뜻합니다. 대상 칸이 비어 있는 강좌도 결과에 들어가므로, 수강 연령·전용반 조건·모집 여부는 센터 접수 안내에서 확인해야 합니다. 강좌명에 나이('8세' 등)가 적힌 강좌는 어린이 강좌로 봅니다.</li>
+      <li>자료가 촘촘한 시작 달: 강좌 수가 최근 12개 자료월 중앙값의 절반 이상이고 종목 묶음이 기준월의 60% 이상 보이기 시작한 달입니다. 그 전 달의 '없음'은 자료가 성겨서일 수 있어 판정에 쓰지 않습니다.</li>
       <li>제안 글은 제목·센터·날짜·처리상태와 우리가 뽑은 조건만 보여 주고, 본문은 기관 게시판 원문 링크로 연결합니다.</li>
     </ul>`;
     h += `<h2 class="ov-h">더 열리면 좋은 데이터</h2><ul class="notes">
@@ -410,5 +416,10 @@
   const first = PROPS.find((p) => p.id === (+qs.get("prop") || 153)) || PROPS[0]; selectProp(first.id);
   if (qs.get("draft") === "1") $("#make-draft")?.click();
   if (qs.get("shot") === "panel") document.body.classList.add("shot-panel");
+  if (qs.get("shot") === "draft") { // 기획서 그림용: 칸 제목과 제안 글만 남김
+    document.body.classList.add("shot-panel");
+    const kids = [...$("#cell").children]; const i = kids.findIndex((k) => k.tagName === "H3" && k.textContent.includes("근거를 붙여"));
+    kids.forEach((k, j) => { if (j > 1 && j < i) k.remove(); });
+  }
   const v = (location.hash || "").slice(1); if (["find", "review", "overview"].includes(v)) showView(v);
 })();

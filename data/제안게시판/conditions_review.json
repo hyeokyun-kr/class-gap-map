@@ -1,2220 +1,2281 @@
 {
-"_설명": "제안 136건 사람 검토(2026-11-18, Claude가 제목·본문 원문을 읽고 작성). kind: 시간대추가/새종목/정원·반증설/대상변경/재개설/시설·운영/등록방식/문의·기타. linkable=강좌 공급 이력과 대조할 수 있는 제안. theme=묶음 이름. level=수영 단계.",
-"2": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바|로빅"
-},
-"3": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바|로빅"
-},
-"4": {
-"kind": "재개설",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "없어진 강좌 다시",
-"note": "피규어로빅(2020년까지 운영)",
-"keyword": "피규어로빅"
-},
-"5": {
-"kind": "새종목",
-"groups": [
-"다이빙"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "다이빙"
-},
-"6": {
-"kind": "새종목",
-"groups": [
-"헬스·PT"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "스위밍 바디펌프(수영 특화 근력운동) — 일반 바디펌프 강좌는 있으나 같은 프로그램인지 확인 불가",
-"verdict_override": "공개 자료로 확인할 수 없는 제안"
-},
-"7": {
-"kind": "새종목",
-"groups": [
-"스쿼시"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "시설 신설 포함",
-"keyword": "스쿼시"
-},
-"8": {
-"kind": "새종목",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "클레이사격"
-},
-"9": {
-"kind": "시설·운영",
-"groups": [
-"골프"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"시니어"
-],
-"linkable": false,
-"theme": "시설",
-"note": "파크골프장 조성"
-},
-"10": {
-"kind": "새종목",
-"groups": [
-"러닝·워킹"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "모델워킹·런웨이 교육(일반 걷기 강좌와 다름)",
-"keyword": "모델"
-},
-"11": {
-"kind": "재개설",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "없어진 강좌 다시",
-"note": "피규어로빅",
-"keyword": "피규어로빅"
-},
-"12": {
-"kind": "시간대추가",
-"groups": [
-"러닝·워킹",
-"필라테스"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "직장인 저녁반",
-"note": "러닝 20:00~20:30 시작 또는 매트필라테스 20:00 시작",
-"alts": [
-{
-"groups": [
-"러닝·워킹"
-],
-"keyword": "러닝",
-"t0_range": [
-1200,
-1230
-]
-},
-{
-"groups": [
-"필라테스"
-],
-"keyword": "매트",
-"t0_range": [
-1200,
-1200
-]
-}
-],
-"alts_label": "러닝 20:00~20:30 시작 / '매트'필라테스 20:00 시작"
-},
-"13": {
-"kind": "새종목",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "클레이사격"
-},
-"14": {
-"kind": "시간대추가",
-"groups": [
-"축구·풋살"
-],
-"days": [
-"토",
-"일"
-],
-"band": "주말",
-"hours": [],
-"targets": [
-"초등"
-],
-"linkable": true,
-"theme": "주말반",
-"note": "인라인 포함",
-"keyword": "축구|인라인"
-},
-"15": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [
-"토",
-"일"
-],
-"band": "주말",
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "주말 연수 레인 관리"
-},
-"16": {
-"kind": "등록방식",
-"groups": [
-"수영",
-"테니스"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "등록 방식",
-"note": "신규회원 몫 확대"
-},
-"17": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "낮",
-"hours": [
-13
-],
-"targets": [],
-"linkable": true,
-"theme": "수영 시간대",
-"unchecked": "반당 인원(40명)을 줄여 달라는 요청은 강좌 자료로 확인하지 않음"
-},
-"18": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바|로빅"
-},
-"20": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바|로빅",
-"alts": [
-{
-"keyword": "줌바",
-"n_days": 3,
-"band": "저녁"
-},
-{
-"keyword": "에어로빅|로빅",
-"n_days": 5,
-"band": "저녁"
-},
-{
-"keyword": "줌바",
-"n_days": 3,
-"band": "새벽"
-},
-{
-"keyword": "에어로빅|로빅",
-"n_days": 5,
-"band": "새벽"
-}
-],
-"alts_label": "줌바 주3회 저녁 / 에어로빅 주5회 저녁 / 같은 반 새벽(저녁이 어려우면)"
-},
-"22": {
-"kind": "새종목",
-"groups": [
-"헬스·PT"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "바디트레이닝(추진완료: 08시·20시반 개설)",
-"keyword": "바디 ?트레이닝"
-},
-"23": {
-"kind": "새종목",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "운동 치료"
-},
-"25": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-7,
-18,
-19
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "신기초"
-},
-"26": {
-"kind": "새종목",
-"groups": [
-"주짓수·격투"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "주짓수",
-"keyword": "주짓수"
-},
-"28": {
-"kind": "새종목",
-"groups": [
-"스피닝·사이클"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "로드사이클(추진완료)",
-"keyword": "로드 ?사이클"
-},
-"29": {
-"kind": "대상변경",
-"groups": [
-"클라이밍"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "성인 대상 확대",
-"keyword": "클라이밍"
-},
-"30": {
-"kind": "시간대추가",
-"groups": [
-"테니스",
-"배드민턴",
-"탁구"
-],
-"days": [
-"토",
-"일"
-],
-"band": "주말",
-"hours": [],
-"targets": [
-"청소년"
-],
-"linkable": true,
-"theme": "주말반",
-"keyword": "테니스|배드민턴|탁구"
-},
-"31": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "새벽",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "신기초"
-},
-"32": {
-"kind": "시간대추가",
-"groups": [
-"수구"
-],
-"days": [],
-"band": "오전",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 시간대",
-"note": "추진완료: 07시 수구 개설",
-"keyword": "수구"
-},
-"33": {
-"kind": "시설·운영",
-"groups": [],
-"days": [
-"일"
-],
-"band": "주말",
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "일요일 사우나"
-},
-"34": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바"
-},
-"35": {
-"kind": "시설·운영",
-"groups": [
-"헬스·PT"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "헬스장 현대화"
-},
-"36": {
-"kind": "시설·운영",
-"groups": [
-"헬스·PT"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "헬스 기구"
-},
-"37": {
-"kind": "정원·반증설",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "마감 잦은 강좌",
-"keyword": "아쿠아로빅|아쿠아 ?에어로빅"
-},
-"38": {
-"kind": "새종목",
-"groups": [
-"수구"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "수구"
-},
-"39": {
-"kind": "시간대추가",
-"groups": [
-"스피닝·사이클"
-],
-"days": [
-"화",
-"목"
-],
-"band": "새벽",
-"hours": [
-7
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "출근 전 반",
-"keyword": "스피닝"
-},
-"40": {
-"kind": "대상변경",
-"groups": [
-"농구"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "성인 대상 확대",
-"keyword": "농구"
-},
-"41": {
-"kind": "새종목",
-"groups": [
-"주짓수·격투"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"청소년",
-"성인"
-],
-"linkable": true,
-"theme": "새 종목",
-"note": "복싱·유도",
-"keyword": "복싱|유도|격투"
-},
-"42": {
-"kind": "새종목",
-"groups": [
-"다이빙"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "다이빙"
-},
-"43": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": null,
-"keyword": "신기초|기초|초급\\s?A|초급\\s?1(?!\\d)",
-"note": "입문자용 기초·초급A(1) 저녁반 — 초급2·3 이상은 해당 없음",
-"keyword_label": "'신기초'·'기초'·'초급A(1)'"
-},
-"44": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"초등"
-],
-"linkable": true,
-"theme": "어린이 수영",
-"note": "어린이 수영 반당 인원(40명) 줄이고 소수정예반 확대",
-"keyword": "소수정예",
-"unchecked": "기존 어린이반(반당 40명) 인원을 줄여 달라는 요청은 강좌 자료로 확인하지 않음 — 소수정예반만 셈"
-},
-"45": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "초급·중급",
-"note": "등록 방식도 언급"
-},
-"48": {
-"kind": "새종목",
-"groups": [
-"요가"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "플라잉요가(설비)",
-"keyword": "플라잉"
-},
-"49": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "새벽",
-"hours": [
-6
-],
-"targets": [],
-"linkable": true,
-"theme": "출근 전 반"
-},
-"50": {
-"kind": "시간대추가",
-"groups": [
-"농구"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-20,
-21
-],
-"targets": [
-"초등"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"note": "초등 저녁 8~10시",
-"keyword": "농구"
-},
-"51": {
-"kind": "정원·반증설",
-"groups": [
-"농구"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "성인 대상 확대",
-"note": "성인반 토 9시 1개뿐",
-"keyword": "농구"
-},
-"52": {
-"kind": "대상변경",
-"groups": [
-"농구"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"여성"
-],
-"linkable": true,
-"theme": "성인 대상 확대",
-"note": "여성 농구반 — 제안한 대안: 금 21:00·토 17:00·일 10:30 중 하나",
-"keyword": "여성",
-"alts": [
-{
-"days": [
-"금"
-],
-"t0_range": [
-1260,
-1260
-]
-},
-{
-"days": [
-"토"
-],
-"t0_range": [
-1020,
-1020
-]
-},
-{
-"days": [
-"일"
-],
-"t0_range": [
-630,
-630
-]
-}
-],
-"keyword_label": "'여성'",
-"alts_label": "금 21:00 주1회 / 토 17:00 주1회 / 일 10:30 주1회"
-},
-"53": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "수온"
-},
-"54": {
-"kind": "등록방식",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "등록 방식",
-"note": "신기초 등록 실패"
-},
-"58": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [
-"토"
-],
-"band": null,
-"hours": [
-8
-],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "자유수영 이용요일"
-},
-"59": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [
-"토",
-"일"
-],
-"band": "주말",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "주말반"
-},
-"60": {
-"kind": "새종목",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"유아"
-],
-"linkable": true,
-"theme": "새 종목",
-"note": "아기(11개월) 프로그램",
-"keyword": "아기|베이비|영아"
-},
-"61": {
-"kind": "새종목",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"시니어"
-],
-"linkable": true,
-"theme": "새 종목",
-"note": "수중걷기 전용레인",
-"keyword": "수중|걷기|아쿠아 ?워킹"
-},
-"62": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [
-"월",
-"수",
-"금"
-],
-"band": "오전",
-"hours": [
-8
-],
-"targets": [],
-"linkable": true,
-"theme": "수영 시간대",
-"level": "교정"
-},
-"63": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [
-"월",
-"수",
-"금"
-],
-"band": "오전",
-"hours": [
-8
-],
-"targets": [],
-"linkable": true,
-"theme": "수영 시간대",
-"level": "교정"
-},
-"64": {
-"kind": "새종목",
-"groups": [
-"스케이트"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "방학 특강",
-"note": "방학특강 소수정예(저렴한 소규모) 스케이트",
-"keyword": "(?=.*(방특|방학|특강))(?=.*소수정예)",
-"unchecked": "특별강습보다 저렴한 가격이라는 조건은 확인하지 않음",
-"keyword_label": "'방학특강'과 '소수정예' 함께"
-},
-"65": {
-"kind": "새종목",
-"groups": [
-"스케이트"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "방학 특강",
-"note": "방학특강 스케이트(대상·세부는 첨부 제안서, 본문 미기재)",
-"keyword": "방특|방학|특강"
-},
-"66": {
-"kind": "대상변경",
-"groups": [
-"축구·풋살"
-],
-"days": [
-"월",
-"수"
-],
-"band": null,
-"hours": [],
-"targets": [
-"여성"
-],
-"linkable": true,
-"theme": "대상 조건",
-"keyword": "실외.*축구|축구.*실외",
-"mode": "change",
-"note": "월·수 실외 여성축구의 대상 연령을 고등학생·만17세 이상으로 낮춰 달라는 요청",
-"unchecked": "대상 연령 하한은 강좌 자료로 확인 불가"
-},
-"67": {
-"kind": "새종목",
-"groups": [
-"스케이트"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "안전수칙 위주 스케이트 일일강습(정규 기초반과 다름)",
-"keyword": "일일.*(기초|강습)|(기초|강습).*일일",
-"unchecked": "안전수칙 위주 내용인지는 강좌명으로 확인 불가",
-"keyword_label": "'일일'과 '기초·강습' 함께"
-},
-"68": {
-"kind": "새종목",
-"groups": [
-"주짓수·격투",
-"헬스·PT"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "복싱·크로스핏",
-"keyword": "복싱|크로스핏"
-},
-"69": {
-"kind": "새종목",
-"groups": [
-"스피닝·사이클"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "실내 평로라",
-"keyword": "로라"
-},
-"70": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [
-"화",
-"목"
-],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반"
-},
-"71": {
-"kind": "시간대추가",
-"groups": [
-"농구"
-],
-"days": [],
-"band": "낮",
-"hours": [],
-"targets": [
-"초등",
-"청소년"
-],
-"linkable": true,
-"theme": "주중반",
-"note": "평일 오후(낮 시간대) 어린이·청소년 농구 수업",
-"keyword": "농구",
-"days_any": [
-"월",
-"화",
-"수",
-"목",
-"금"
-]
-},
-"72": {
-"kind": "대상변경",
-"groups": [
-"수영"
-],
-"band": "오전",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "여성전용 시간대",
-"mode": "change",
-"keyword": "여성",
-"note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
-"t0_range": [
-540,
-710
-],
-"days_any": [
-"월",
-"화",
-"수",
-"목",
-"금"
-]
-},
-"73": {
-"kind": "대상변경",
-"groups": [
-"수영"
-],
-"band": "오전",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "여성전용 시간대",
-"mode": "change",
-"keyword": "여성",
-"note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
-"t0_range": [
-540,
-710
-],
-"days_any": [
-"월",
-"화",
-"수",
-"목",
-"금"
-]
-},
-"74": {
-"kind": "대상변경",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "새벽",
-"hours": [
-6
-],
-"targets": [],
-"linkable": true,
-"theme": "여성전용 시간대",
-"mode": "change",
-"keyword": "여성",
-"note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈"
-},
-"75": {
-"kind": "대상변경",
-"groups": [
-"농구"
-],
-"days": [
-"금"
-],
-"band": "저녁",
-"hours": [
-21
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "성인 대상 확대",
-"keyword": "농구"
-},
-"76": {
-"kind": "새종목",
-"groups": [
-"탁구"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"초등"
-],
-"linkable": true,
-"theme": "방학 특강",
-"note": "방학특강이 아닌 초등 정규 탁구반",
-"keyword": "탁구",
-"regular": true
-},
-"77": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-20
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바"
-},
-"78": {
-"kind": "시간대추가",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-19
-],
-"targets": [],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "아쿠아로빅"
-},
-"79": {
-"kind": "시간대추가",
-"groups": [
-"스케이트"
-],
-"days": [],
-"band": "낮",
-"hours": [
-15
-],
-"targets": [
-"유아"
-],
-"linkable": true,
-"theme": "시간 조정",
-"note": "유아 피겨 평일 15시를 더 늦추고 주말에도 열어 달라는 요청 — 지금 15시 유아 피겨를 셈",
-"keyword": "유아.*피겨|피겨.*유아",
-"mode": "change",
-"unchecked": "주말 참여 희망은 따로 확인하지 않음",
-"keyword_label": "'유아'와 '피겨' 함께",
-"days_any": [
-"월",
-"화",
-"수",
-"목",
-"금"
-]
-},
-"80": {
-"kind": "새종목",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "번지핏"
-},
-"81": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "자유수영 인원"
-},
-"82": {
-"kind": "등록방식",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "등록 방식"
-},
-"83": {
-"kind": "시간대추가",
-"groups": [
-"요가"
-],
-"days": [
-"화",
-"목"
-],
-"band": "새벽",
-"hours": [
-6
-],
-"targets": [],
-"linkable": true,
-"theme": "출근 전 반",
-"note": "추진완료: 가접수로 대체",
-"keyword": "요가"
-},
-"84": {
-"kind": "시간대추가",
-"groups": [
-"골프",
-"탁구",
-"배드민턴"
-],
-"days": [
-"토",
-"일"
-],
-"band": "주말",
-"hours": [],
-"targets": [
-"초등"
-],
-"linkable": true,
-"theme": "주말반",
-"keyword": "골프|탁구|배드민턴"
-},
-"85": {
-"kind": "시간대추가",
-"groups": [
-"탁구"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "탁구"
-},
-"86": {
-"kind": "시간대추가",
-"groups": [
-"검도"
-],
-"days": [],
-"band": "새벽",
-"hours": [
-6,
-7,
-8
-],
-"targets": [],
-"linkable": true,
-"theme": "출근 전 반",
-"keyword": "검도"
-},
-"87": {
-"kind": "시간대추가",
-"groups": [
-"댄스"
-],
-"days": [],
-"band": "오전",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "낮·오전반",
-"note": "발레핏 오전반",
-"keyword": "발레핏"
-},
-"88": {
-"kind": "새종목",
-"groups": [
-"테니스"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "테니스"
-},
-"89": {
-"kind": "정원·반증설",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": "오전",
-"hours": [
-10,
-11,
-12,
-13
-],
-"targets": [
-"여성"
-],
-"linkable": true,
-"theme": "마감 잦은 강좌",
-"note": "아쿠아워킹 15시 1개, 30명",
-"keyword": "아쿠아 ?워킹"
-},
-"90": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [
-"월",
-"수",
-"금"
-],
-"band": "저녁",
-"hours": [
-20,
-21
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "신기초",
-"note": "월수금·화목반"
-},
-"91": {
-"kind": "새종목",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "다이어트댄스",
-"keyword": "다이어트 ?댄스"
-},
-"92": {
-"kind": "새종목",
-"groups": [
-"스케이트"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "피겨 중·고급 분리, 소규모 마스터즈반",
-"keyword": "피겨.*마스터즈|마스터즈.*피겨",
-"unchecked": "중·고급 분리, 소규모(정원) 조건은 강좌 자료로 확인하지 않음",
-"keyword_label": "'피겨'와 '마스터즈' 함께"
-},
-"93": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바|로빅"
-},
-"94": {
-"kind": "시간대추가",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"시니어"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"note": "아쿠아워킹 저녁",
-"keyword": "아쿠아 ?워킹"
-},
-"95": {
-"kind": "재개설",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "없어진 강좌 다시",
-"note": "피규어로빅스",
-"keyword": "피규어로빅"
-},
-"96": {
-"kind": "시간대추가",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "직장인 저녁반",
-"note": "고강도 아쿠아",
-"keyword": "아쿠아"
-},
-"97": {
-"kind": "대상변경",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "여성전용 시간대",
-"note": "남녀 분리반"
-},
-"98": {
-"kind": "시설·운영",
-"groups": [
-"아쿠아로빅"
-],
-"days": [
-"월",
-"수",
-"금"
-],
-"band": "낮",
-"hours": [
-12
-],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "레인 자리다툼"
-},
-"99": {
-"kind": "시간대추가",
-"groups": [
-"아쿠아로빅"
-],
-"days": [
-"월",
-"화",
-"수",
-"목",
-"금"
-],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "아쿠아 ?워킹|아쿠아 ?러닝"
-},
-"100": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "자유수영 레인"
-},
-"101": {
-"kind": "등록방식",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "등록 방식",
-"note": "추첨제"
-},
-"102": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "자유수영 코치"
-},
-"103": {
-"kind": "대상변경",
-"groups": [
-"배드민턴"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"청소년",
-"초등"
-],
-"linkable": true,
-"theme": "대상 조건",
-"note": "가족 동반",
-"keyword": "배드민턴"
-},
-"104": {
-"kind": "시설·운영",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"시니어"
-],
-"linkable": false,
-"theme": "시설",
-"note": "걷기 레인"
-},
-"105": {
-"kind": "새종목",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "서핑"
-},
-"106": {
-"kind": "새종목",
-"groups": [
-"댄스"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "부부 스포츠댄스",
-"keyword": "스포츠댄스|부부"
-},
-"107": {
-"kind": "새종목",
-"groups": [
-"피클볼"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "피클볼"
-},
-"108": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "신기초"
-},
-"110": {
-"kind": "대상변경",
-"groups": [
-"수영"
-],
-"band": "오전",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "여성전용 시간대",
-"mode": "change",
-"keyword": "여성",
-"note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
-"t0_range": [
-540,
-780
-]
-},
-"111": {
-"kind": "새종목",
-"groups": [
-"태권도"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "태권"
-},
-"112": {
-"kind": "시간대추가",
-"groups": [
-"스케이트"
-],
-"days": [
-"토"
-],
-"band": "주말",
-"hours": [
-14
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "주말반",
-"note": "성인 피겨 토 11시 1개",
-"keyword": "피겨|스케이트"
-},
-"113": {
-"kind": "정원·반증설",
-"groups": [
-"헬스·PT"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "마감 잦은 강좌",
-"note": "바디컨트롤",
-"keyword": "바디 ?컨트롤"
-},
-"114": {
-"kind": "새종목",
-"groups": [
-"다이빙"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "하이다이빙",
-"keyword": "하이다이빙|플랫폼"
-},
-"116": {
-"kind": "시설·운영",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "재활 공간"
-},
-"117": {
-"kind": "문의·기타",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "문의·기타",
-"note": "규격 문의(광고성 문구 포함)"
-},
-"118": {
-"kind": "문의·기타",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "문의·기타",
-"note": "외부 행사 협력 요청"
-},
-"120": {
-"kind": "문의·기타",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [
-7
-],
-"targets": [],
-"linkable": false,
-"theme": "시간표 보기",
-"note": "시간대별 프로그램 목록 요청"
-},
-"125": {
-"kind": "문의·기타",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "문의·기타",
-"note": "업체 제안"
-},
-"126": {
-"kind": "문의·기타",
-"groups": [
-"아쿠아로빅"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시간표 보기",
-"note": "아쿠아워크 운영시간 문의"
-},
-"127": {
-"kind": "새종목",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "새 종목",
-"note": "서핑 패들(업체 제안)"
-},
-"128": {
-"kind": "시설·운영",
-"groups": [
-"아쿠아로빅"
-],
-"days": [
-"월",
-"수",
-"금"
-],
-"band": "낮",
-"hours": [
-12
-],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "레인 자리다툼(98과 같은 글)"
-},
-"129": {
-"kind": "새종목",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"level": "마스터즈",
-"keyword": "마스터즈",
-"alts": [
-{
-"targets": [
-"성인"
-]
-},
-{
-"targets": [
-"초등"
-]
-}
-],
-"note": "성인반·어린이반 마스터즈 각 1개",
-"alts_label": "성인반 / 어린이반",
-"alts_all": true
-},
-"130": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-19
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바|로빅"
-},
-"131": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-20,
-21
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "초급"
-},
-"132": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "기초·초급·중급",
-"note": "주3·주2회 운영 제안"
-},
-"133": {
-"kind": "새종목",
-"groups": [
-"테니스"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "실내 테니스 강좌",
-"keyword": "실내"
-},
-"134": {
-"kind": "새종목",
-"groups": [
-"펜싱"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"keyword": "펜싱"
-},
-"135": {
-"kind": "대상변경",
-"groups": [
-"수영"
-],
-"band": "오전",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "여성전용 시간대",
-"mode": "change",
-"keyword": "여성",
-"note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
-"t0_range": [
-540,
-710
-],
-"days_any": [
-"월",
-"화",
-"수",
-"목",
-"금"
-]
-},
-"136": {
-"kind": "시간 변경",
-"groups": [
-"러닝·워킹"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "출근 전 반",
-"note": "러닝크루 06:30 시작을 늦춰 달라는 요청 — 지금 06:30 시작 러닝 강좌를 셈",
-"mode": "change",
-"unchecked": "희망 시작 시각은 원문에 없음",
-"keyword_label": "'06:30 러닝크루'",
-"keyword": "러닝",
-"t0_range": [
-390,
-390
-]
-},
-"137": {
-"kind": "재개설",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"유아"
-],
-"linkable": false,
-"theme": "없어진 강좌 다시",
-"note": "화재 전 쥬니어 돌봄 아카데미"
-},
-"138": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바"
-},
-"139": {
-"kind": "시간대추가",
-"groups": [
-"줌바·에어로빅"
-],
-"days": [
-"월",
-"화",
-"수",
-"목",
-"금"
-],
-"band": "저녁",
-"hours": [
-18,
-19,
-20,
-21
-],
-"targets": [],
-"linkable": true,
-"theme": "직장인 저녁반",
-"keyword": "줌바"
-},
-"140": {
-"kind": "문의·기타",
-"groups": [],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시간표 보기",
-"note": "시간대별 수강 인원 공개 요청(광고성 문구 포함)"
-},
-"141": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"t0_range": [
-1200,
-1439
-],
-"unchecked": "'신규'가 입문반을 뜻하는지는 확인하지 않음 — 20시 이후 시작하는 수영 강좌 전체를 셈"
-},
-"142": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "신기초",
-"t0_range": [
-360,
-1079
-],
-"note": "오전 또는 낮 시간대 성인 수영 신기초"
-},
-"143": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "수영 입문반 부족",
-"level": "신기초",
-"note": "추첨 등록 제안"
-},
-"144": {
-"kind": "새종목",
-"groups": [
-"건강체조·시니어"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"시니어"
-],
-"linkable": true,
-"theme": "새 종목",
-"note": "시니어 인지결합운동",
-"keyword": "인지"
-},
-"146": {
-"kind": "시간대추가",
-"groups": [
-"댄스"
-],
-"days": [],
-"band": "저녁",
-"hours": [
-19
-],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"note": "훌라댄스",
-"keyword": "훌라"
-},
-"147": {
-"kind": "새종목",
-"groups": [
-"댄스",
-"음악·교양"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "새 종목",
-"note": "방송댄스·피아노",
-"keyword": "방송댄스|피아노"
-},
-"148": {
-"kind": "정원·반증설",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [
-"초등"
-],
-"linkable": true,
-"theme": "어린이 수영"
-},
-"149": {
-"kind": "시간대추가",
-"groups": [
-"필라테스"
-],
-"days": [
-"화",
-"목"
-],
-"band": "오전",
-"hours": [
-8
-],
-"targets": [],
-"linkable": true,
-"theme": "출근 전 반",
-"keyword": "필라테스"
-},
-"150": {
-"kind": "시설·운영",
-"groups": [
-"필라테스",
-"요가"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "강단 설치"
-},
-"152": {
-"kind": "재개설",
-"groups": [
-"음악·교양"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": true,
-"theme": "없어진 강좌 다시",
-"note": "노래교실(답변: 수영장 프로그램)",
-"keyword": "노래|가요"
-},
-"153": {
-"kind": "시간대추가",
-"groups": [
-"요가"
-],
-"days": [],
-"band": "저녁",
-"hours": [],
-"targets": [
-"성인"
-],
-"linkable": true,
-"theme": "직장인 저녁반",
-"note": "저녁 요가 주5일반·여러 요일반 — 해석: 지금 있는 월수금 저녁반 밖의 요일 구성(주5일·화목 등)",
-"keyword": "요가",
-"days_not": [
-"월수금"
-]
-},
-"154": {
-"kind": "시설·운영",
-"groups": [
-"수영"
-],
-"days": [],
-"band": null,
-"hours": [],
-"targets": [],
-"linkable": false,
-"theme": "시설",
-"note": "오리발·스노클 연습"
-},
-"155": {
-"kind": "시간대추가",
-"groups": [
-"수영"
-],
-"days": [],
-"band": "낮",
-"hours": [
-14,
-15
-],
-"targets": [],
-"linkable": true,
-"theme": "수영 시간대",
-"note": "14·15시 월 자유수영",
-"keyword": "월\\s?자유수영",
-"keyword_label": "'월자유수영'"
-}
+ "_설명": "제안 136건 사람 검토(2026-11-18, Claude가 제목·본문 원문을 읽고 작성). kind: 시간대추가/새종목/정원·반증설/대상변경/재개설/시설·운영/등록방식/문의·기타. linkable=강좌 공급 이력과 대조할 수 있는 제안. theme=묶음 이름. level=수영 단계.",
+ "2": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바|로빅"
+ },
+ "3": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바|로빅"
+ },
+ "4": {
+  "kind": "재개설",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "없어진 강좌 다시",
+  "note": "피규어로빅(2020년까지 운영)",
+  "keyword": "피규어로빅"
+ },
+ "5": {
+  "kind": "새종목",
+  "groups": [
+   "다이빙"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "다이빙"
+ },
+ "6": {
+  "kind": "새종목",
+  "groups": [
+   "헬스·PT"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "스위밍 바디펌프(수영 특화 근력운동) — 일반 바디펌프 강좌는 있으나 같은 프로그램인지 확인 불가",
+  "verdict_override": "공개 자료로 확인할 수 없는 제안"
+ },
+ "7": {
+  "kind": "새종목",
+  "groups": [
+   "스쿼시"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "시설 신설 포함",
+  "keyword": "^(?!자유 ?스쿼시).*스쿼시",
+  "keyword_label": "'스쿼시'(이름이 '자유스쿼시'로 시작하는 자유이용 제외)"
+ },
+ "8": {
+  "kind": "새종목",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "클레이사격"
+ },
+ "9": {
+  "kind": "시설·운영",
+  "groups": [
+   "골프"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "시니어"
+  ],
+  "linkable": false,
+  "theme": "시설",
+  "note": "파크골프장 조성"
+ },
+ "10": {
+  "kind": "새종목",
+  "groups": [
+   "러닝·워킹"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "모델워킹·런웨이 교육(일반 걷기 강좌와 다름)",
+  "keyword": "모델"
+ },
+ "11": {
+  "kind": "재개설",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "없어진 강좌 다시",
+  "note": "피규어로빅",
+  "keyword": "피규어로빅"
+ },
+ "12": {
+  "kind": "시간대추가",
+  "groups": [
+   "러닝·워킹",
+   "필라테스"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "note": "러닝 20:00~20:30 시작과 매트필라테스 20:00 시작을 함께 요청",
+  "alts": [
+   {
+    "groups": [
+     "러닝·워킹"
+    ],
+    "keyword": "러닝",
+    "t0_range": [
+     1200,
+     1230
+    ]
+   },
+   {
+    "groups": [
+     "필라테스"
+    ],
+    "keyword": "매트",
+    "t0_range": [
+     1200,
+     1200
+    ]
+   }
+  ],
+  "alts_label": "러닝 20:00~20:30 시작 / '매트'필라테스 20:00 시작",
+  "alts_all": true
+ },
+ "13": {
+  "kind": "새종목",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "클레이사격"
+ },
+ "14": {
+  "kind": "시간대추가",
+  "groups": [
+   "축구·풋살",
+   "인라인·롤러"
+  ],
+  "days": [
+   "토",
+   "일"
+  ],
+  "band": "주말",
+  "hours": [],
+  "targets": [
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "주말반",
+  "note": "주말 어린이 축구와 인라인을 각각 요청",
+  "alts": [
+   {
+    "groups": [
+     "축구·풋살"
+    ]
+   },
+   {
+    "groups": [
+     "인라인·롤러"
+    ]
+   }
+  ],
+  "alts_all": true,
+  "alts_label": "어린이 축구 주말 / 어린이 인라인 주말"
+ },
+ "15": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [
+   "토",
+   "일"
+  ],
+  "band": "주말",
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "주말 연수 레인 관리"
+ },
+ "16": {
+  "kind": "등록방식",
+  "groups": [
+   "수영",
+   "테니스"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "등록 방식",
+  "note": "신규회원 몫 확대"
+ },
+ "17": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "낮",
+  "hours": [
+   13
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 시간대",
+  "unchecked": "반당 인원(40명)을 줄여 달라는 요청은 강좌 자료로 확인하지 않음",
+  "regular": true,
+  "note": "13시 일반 수영강습(방학특강 제외)"
+ },
+ "18": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바|로빅"
+ },
+ "20": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바|로빅",
+  "alts": [
+   {
+    "keyword": "줌바",
+    "n_days": 3,
+    "band": "저녁"
+   },
+   {
+    "keyword": "에어로빅|로빅",
+    "n_days": 5,
+    "band": "저녁"
+   }
+  ],
+  "alts_label": "줌바 주3회 저녁 / 에어로빅 주5회 저녁",
+  "alts_all": true,
+  "unchecked": "두 반 모두 '저녁이 어려우면 새벽'도 적었으나 계산은 저녁만 셈"
+ },
+ "22": {
+  "kind": "새종목",
+  "groups": [
+   "헬스·PT"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "바디트레이닝(추진완료: 08시·20시반 개설)",
+  "keyword": "바디 ?트레이닝"
+ },
+ "23": {
+  "kind": "새종목",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "운동 치료"
+ },
+ "25": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   7,
+   18,
+   19
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "신기초"
+ },
+ "26": {
+  "kind": "새종목",
+  "groups": [
+   "주짓수·격투"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "주짓수",
+  "keyword": "주짓수"
+ },
+ "28": {
+  "kind": "새종목",
+  "groups": [
+   "스피닝·사이클"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "로드사이클(추진완료)",
+  "keyword": "로드 ?사이클"
+ },
+ "29": {
+  "kind": "대상변경",
+  "groups": [
+   "클라이밍"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "성인 대상 확대",
+  "keyword": "클라이밍"
+ },
+ "30": {
+  "kind": "시간대추가",
+  "groups": [
+   "테니스",
+   "배드민턴",
+   "탁구"
+  ],
+  "days": [
+   "토",
+   "일"
+  ],
+  "band": "주말",
+  "hours": [],
+  "targets": [
+   "청소년"
+  ],
+  "linkable": true,
+  "theme": "주말반",
+  "keyword": "테니스|배드민턴|탁구"
+ },
+ "31": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "새벽",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "신기초"
+ },
+ "32": {
+  "kind": "시간대추가",
+  "groups": [
+   "수구"
+  ],
+  "days": [],
+  "band": "오전",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 시간대",
+  "note": "추진완료: 07시 수구 개설",
+  "keyword": "수구"
+ },
+ "33": {
+  "kind": "시설·운영",
+  "groups": [],
+  "days": [
+   "일"
+  ],
+  "band": "주말",
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "일요일 사우나"
+ },
+ "34": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바"
+ },
+ "35": {
+  "kind": "시설·운영",
+  "groups": [
+   "헬스·PT"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "헬스장 현대화"
+ },
+ "36": {
+  "kind": "시설·운영",
+  "groups": [
+   "헬스·PT"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "헬스 기구"
+ },
+ "37": {
+  "kind": "정원·반증설",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "마감 잦은 강좌",
+  "keyword": "아쿠아로빅|아쿠아 ?에어로빅"
+ },
+ "38": {
+  "kind": "새종목",
+  "groups": [
+   "수구"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "수구"
+ },
+ "39": {
+  "kind": "시간대추가",
+  "groups": [
+   "스피닝·사이클"
+  ],
+  "days": [
+   "화",
+   "목"
+  ],
+  "band": "새벽",
+  "hours": [
+   7
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "출근 전 반",
+  "keyword": "스피닝"
+ },
+ "40": {
+  "kind": "대상변경",
+  "groups": [
+   "농구"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "성인 대상 확대",
+  "keyword": "기초|초급|입문",
+  "keyword_label": "'기초'·'초급'·'입문'",
+  "note": "성인 농구 기초반"
+ },
+ "41": {
+  "kind": "새종목",
+  "groups": [
+   "주짓수·격투"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "청소년",
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "복싱·유도",
+  "keyword": "복싱|유도|격투"
+ },
+ "42": {
+  "kind": "새종목",
+  "groups": [
+   "다이빙"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "다이빙"
+ },
+ "43": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": null,
+  "keyword": "신기초|기초|초급\\s?A|초급\\s?1(?!\\d)",
+  "note": "입문자용 기초·초급A(1) 저녁반 — 초급2·3 이상은 해당 없음",
+  "keyword_label": "'신기초'·'기초'·'초급A(1)'"
+ },
+ "44": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "어린이 수영",
+  "note": "어린이 수영 반당 인원(40명) 줄이고 소수정예반 확대",
+  "keyword": "소수정예",
+  "unchecked": "기존 어린이반(반당 40명) 인원을 줄여 달라는 요청은 강좌 자료로 확인하지 않음 — 소수정예반만 셈"
+ },
+ "45": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "초급·중급",
+  "note": "등록 방식도 언급"
+ },
+ "48": {
+  "kind": "새종목",
+  "groups": [
+   "요가"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "플라잉요가(설비)",
+  "keyword": "플라잉"
+ },
+ "49": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "새벽",
+  "hours": [
+   6
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "출근 전 반"
+ },
+ "50": {
+  "kind": "시간대추가",
+  "groups": [
+   "농구"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   20,
+   21
+  ],
+  "targets": [
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "note": "초등 저녁 8~10시",
+  "keyword": "농구"
+ },
+ "51": {
+  "kind": "정원·반증설",
+  "groups": [
+   "농구"
+  ],
+  "days": [],
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "성인 대상 확대",
+  "note": "성인 농구 평일 저녁반과 일요일 오전반 — 지금 성인반은 토 9시 1개뿐이라는 설명",
+  "keyword": "농구",
+  "alts": [
+   {
+    "band": "저녁",
+    "t0_range": [
+     1140,
+     1200
+    ],
+    "days_any": [
+     "월",
+     "화",
+     "수",
+     "목",
+     "금"
+    ]
+   },
+   {
+    "days": [
+     "일"
+    ],
+    "t0_range": [
+     540,
+     540
+    ]
+   }
+  ],
+  "alts_all": true,
+  "alts_label": "평일 19:00·20:00 시작(화목 또는 월수금) / 일요일 09:00 주1회"
+ },
+ "52": {
+  "kind": "대상변경",
+  "groups": [
+   "농구"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "여성"
+  ],
+  "linkable": true,
+  "theme": "성인 대상 확대",
+  "note": "여성 농구반 — 제안한 대안: 금 21:00·토 17:00·일 10:30 중 하나",
+  "keyword": "여성",
+  "alts": [
+   {
+    "days": [
+     "금"
+    ],
+    "t0_range": [
+     1260,
+     1260
+    ]
+   },
+   {
+    "days": [
+     "토"
+    ],
+    "t0_range": [
+     1020,
+     1020
+    ]
+   },
+   {
+    "days": [
+     "일"
+    ],
+    "t0_range": [
+     630,
+     630
+    ]
+   }
+  ],
+  "keyword_label": "'여성'",
+  "alts_label": "금 21:00 주1회 / 토 17:00 주1회 / 일 10:30 주1회"
+ },
+ "53": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "수온"
+ },
+ "54": {
+  "kind": "등록방식",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "등록 방식",
+  "note": "신기초 등록 실패"
+ },
+ "58": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [
+   "토"
+  ],
+  "band": null,
+  "hours": [
+   8
+  ],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "자유수영 이용요일"
+ },
+ "59": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [
+   "토",
+   "일"
+  ],
+  "band": "주말",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "주말반"
+ },
+ "60": {
+  "kind": "새종목",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "유아"
+  ],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "아기(11개월) 프로그램",
+  "keyword": "아기|베이비|영아"
+ },
+ "61": {
+  "kind": "새종목",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "시니어"
+  ],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "수중걷기 전용레인",
+  "keyword": "수중|걷기|아쿠아 ?워킹"
+ },
+ "62": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [
+   "월",
+   "수",
+   "금"
+  ],
+  "band": "오전",
+  "hours": [
+   8
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 시간대",
+  "level": "교정"
+ },
+ "63": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [
+   "월",
+   "수",
+   "금"
+  ],
+  "band": "오전",
+  "hours": [
+   8
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 시간대",
+  "level": "교정"
+ },
+ "64": {
+  "kind": "새종목",
+  "groups": [
+   "스케이트"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "방학 특강",
+  "note": "방학특강 소수정예(저렴한 소규모) 스케이트",
+  "keyword": "(?=.*(방특|방학|특강))(?=.*소수정예)",
+  "unchecked": "특별강습보다 저렴한 가격이라는 조건은 확인하지 않음",
+  "keyword_label": "'방학특강'과 '소수정예' 함께"
+ },
+ "65": {
+  "kind": "새종목",
+  "groups": [
+   "스케이트"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "방학 특강",
+  "note": "방학특강 스케이트(대상·세부는 첨부 제안서, 본문 미기재)",
+  "keyword": "방특|방학|특강"
+ },
+ "66": {
+  "kind": "대상변경",
+  "groups": [
+   "축구·풋살"
+  ],
+  "days": [
+   "월",
+   "수"
+  ],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "여성"
+  ],
+  "linkable": true,
+  "theme": "대상 조건",
+  "keyword": "실외.*축구|축구.*실외",
+  "mode": "change",
+  "note": "월·수 실외 여성축구의 대상 연령을 고등학생·만17세 이상으로 낮춰 달라는 요청",
+  "unchecked": "대상 연령 하한은 강좌 자료로 확인 불가"
+ },
+ "67": {
+  "kind": "새종목",
+  "groups": [
+   "스케이트"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "안전수칙 위주 스케이트 일일강습(정규 기초반과 다름)",
+  "keyword": "일일.*(기초|강습)|(기초|강습).*일일",
+  "unchecked": "안전수칙 위주 내용인지는 강좌명으로 확인 불가",
+  "keyword_label": "'일일'과 '기초·강습' 함께"
+ },
+ "68": {
+  "kind": "새종목",
+  "groups": [
+   "주짓수·격투",
+   "헬스·PT"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "복싱·크로스핏",
+  "keyword": "복싱|크로스핏"
+ },
+ "69": {
+  "kind": "새종목",
+  "groups": [
+   "스피닝·사이클"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "실내 평로라",
+  "keyword": "로라"
+ },
+ "70": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [
+   "화",
+   "목"
+  ],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반"
+ },
+ "71": {
+  "kind": "시간대추가",
+  "groups": [
+   "농구"
+  ],
+  "days": [],
+  "band": "낮",
+  "hours": [],
+  "targets": [
+   "초등",
+   "청소년"
+  ],
+  "linkable": true,
+  "theme": "주중반",
+  "note": "평일 오후(낮 시간대) 어린이·청소년 농구 수업",
+  "keyword": "농구",
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ]
+ },
+ "72": {
+  "kind": "대상변경",
+  "groups": [
+   "수영"
+  ],
+  "band": "오전",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "여성전용 시간대",
+  "mode": "change",
+  "keyword": "여성",
+  "note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
+  "t0_range": [
+   540,
+   710
+  ],
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ]
+ },
+ "73": {
+  "kind": "대상변경",
+  "groups": [
+   "수영"
+  ],
+  "band": "오전",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "여성전용 시간대",
+  "mode": "change",
+  "keyword": "여성",
+  "note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
+  "t0_range": [
+   540,
+   710
+  ],
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ]
+ },
+ "74": {
+  "kind": "대상변경",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "새벽",
+  "hours": [
+   6
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "여성전용 시간대",
+  "mode": "change",
+  "keyword": "여성",
+  "note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈"
+ },
+ "75": {
+  "kind": "대상변경",
+  "groups": [
+   "농구"
+  ],
+  "days": [
+   "금"
+  ],
+  "band": "저녁",
+  "hours": [
+   21
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "성인 대상 확대",
+  "keyword": "농구"
+ },
+ "76": {
+  "kind": "새종목",
+  "groups": [
+   "탁구"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "방학 특강",
+  "note": "방학특강이 아닌 초등 정규 탁구반",
+  "keyword": "탁구",
+  "regular": true
+ },
+ "77": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   20
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바"
+ },
+ "78": {
+  "kind": "시간대추가",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   19
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "아쿠아로빅"
+ },
+ "79": {
+  "kind": "시간대추가",
+  "groups": [
+   "스케이트"
+  ],
+  "days": [],
+  "band": "낮",
+  "hours": [
+   15
+  ],
+  "targets": [
+   "유아"
+  ],
+  "linkable": true,
+  "theme": "시간 조정",
+  "note": "유아 피겨 평일 15시를 더 늦추고 주말에도 열어 달라는 요청 — 지금 15시 유아 피겨를 셈",
+  "keyword": "유아.*피겨|피겨.*유아",
+  "mode": "change",
+  "unchecked": "주말 참여 희망은 따로 확인하지 않음",
+  "keyword_label": "'유아'와 '피겨' 함께",
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ]
+ },
+ "80": {
+  "kind": "새종목",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "번지핏"
+ },
+ "81": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "자유수영 인원"
+ },
+ "82": {
+  "kind": "등록방식",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "등록 방식"
+ },
+ "83": {
+  "kind": "시간대추가",
+  "groups": [
+   "요가"
+  ],
+  "days": [
+   "화",
+   "목"
+  ],
+  "band": "새벽",
+  "hours": [
+   6
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "출근 전 반",
+  "note": "추진완료: 가접수로 대체",
+  "keyword": "요가"
+ },
+ "84": {
+  "kind": "시간대추가",
+  "groups": [
+   "골프",
+   "탁구",
+   "배드민턴"
+  ],
+  "days": [
+   "토",
+   "일"
+  ],
+  "band": "주말",
+  "hours": [],
+  "targets": [
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "주말반",
+  "keyword": "골프|탁구|배드민턴"
+ },
+ "85": {
+  "kind": "시간대추가",
+  "groups": [
+   "탁구"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "탁구"
+ },
+ "86": {
+  "kind": "시간대추가",
+  "groups": [
+   "검도"
+  ],
+  "days": [],
+  "band": "새벽",
+  "hours": [
+   6,
+   7,
+   8
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "출근 전 반",
+  "keyword": "검도"
+ },
+ "87": {
+  "kind": "시간대추가",
+  "groups": [
+   "댄스"
+  ],
+  "days": [],
+  "band": "오전",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "낮·오전반",
+  "note": "발레핏 오전반",
+  "keyword": "발레핏"
+ },
+ "88": {
+  "kind": "새종목",
+  "groups": [
+   "테니스"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "테니스"
+ },
+ "89": {
+  "kind": "정원·반증설",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": "오전",
+  "hours": [
+   10,
+   11,
+   12,
+   13
+  ],
+  "targets": [
+   "여성"
+  ],
+  "linkable": true,
+  "theme": "마감 잦은 강좌",
+  "note": "아쿠아워킹 15시 1개, 30명",
+  "keyword": "아쿠아 ?워킹"
+ },
+ "90": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "신기초",
+  "note": "저녁 신기초 월수금반 또는 화목반",
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "alts": [
+   {
+    "t0_range": [
+     1200,
+     1200
+    ]
+   },
+   {
+    "t0_range": [
+     1290,
+     1290
+    ]
+   }
+  ],
+  "alts_label": "20:00 시작 / 21:30 시작"
+ },
+ "91": {
+  "kind": "새종목",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "다이어트댄스",
+  "keyword": "다이어트 ?댄스"
+ },
+ "92": {
+  "kind": "새종목",
+  "groups": [
+   "스케이트"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "피겨 중·고급 분리, 소규모 마스터즈반",
+  "keyword": "피겨.*마스터즈|마스터즈.*피겨",
+  "unchecked": "중·고급 분리, 소규모(정원) 조건은 강좌 자료로 확인하지 않음",
+  "keyword_label": "'피겨'와 '마스터즈' 함께"
+ },
+ "93": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바|로빅"
+ },
+ "94": {
+  "kind": "시간대추가",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "note": "아쿠아워킹 저녁반 확대",
+  "keyword": "아쿠아 ?워킹"
+ },
+ "95": {
+  "kind": "재개설",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "없어진 강좌 다시",
+  "note": "피규어로빅스",
+  "keyword": "피규어로빅"
+ },
+ "96": {
+  "kind": "시간대추가",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "note": "고강도 아쿠아",
+  "keyword": "아쿠아"
+ },
+ "97": {
+  "kind": "대상변경",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "여성전용 시간대",
+  "note": "남녀 분리반"
+ },
+ "98": {
+  "kind": "시설·운영",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [
+   "월",
+   "수",
+   "금"
+  ],
+  "band": "낮",
+  "hours": [
+   12
+  ],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "레인 자리다툼"
+ },
+ "99": {
+  "kind": "시간대추가",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "아쿠아 ?워킹|아쿠아 ?러닝"
+ },
+ "100": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "자유수영 레인"
+ },
+ "101": {
+  "kind": "등록방식",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "등록 방식",
+  "note": "추첨제"
+ },
+ "102": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "자유수영 코치"
+ },
+ "103": {
+  "kind": "대상변경",
+  "groups": [
+   "배드민턴"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "청소년",
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "대상 조건",
+  "note": "가족 동반",
+  "keyword": "배드민턴"
+ },
+ "104": {
+  "kind": "시설·운영",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "시니어"
+  ],
+  "linkable": false,
+  "theme": "시설",
+  "note": "걷기 레인"
+ },
+ "105": {
+  "kind": "새종목",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "서핑"
+ },
+ "106": {
+  "kind": "새종목",
+  "groups": [
+   "댄스"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "부부 스포츠댄스",
+  "keyword": "스포츠댄스|부부"
+ },
+ "107": {
+  "kind": "새종목",
+  "groups": [
+   "피클볼"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "피클볼"
+ },
+ "108": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "신기초"
+ },
+ "110": {
+  "kind": "대상변경",
+  "groups": [
+   "수영"
+  ],
+  "band": "오전",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "여성전용 시간대",
+  "mode": "change",
+  "keyword": "여성",
+  "note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
+  "t0_range": [
+   540,
+   719
+  ],
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ]
+ },
+ "111": {
+  "kind": "새종목",
+  "groups": [
+   "태권도"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "태권"
+ },
+ "112": {
+  "kind": "시간대추가",
+  "groups": [
+   "스케이트"
+  ],
+  "days": [
+   "토"
+  ],
+  "band": "주말",
+  "hours": [
+   14
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "주말반",
+  "note": "토요일 14시대 성인(학부모) 피겨 — 지금 성인 피겨는 토 11시 1개",
+  "keyword": "피겨",
+  "keyword_label": "'피겨'"
+ },
+ "113": {
+  "kind": "정원·반증설",
+  "groups": [
+   "헬스·PT"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "마감 잦은 강좌",
+  "note": "바디컨트롤",
+  "keyword": "바디 ?컨트롤"
+ },
+ "114": {
+  "kind": "새종목",
+  "groups": [
+   "다이빙"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "하이다이빙",
+  "keyword": "하이다이빙|플랫폼"
+ },
+ "116": {
+  "kind": "시설·운영",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "재활 공간"
+ },
+ "117": {
+  "kind": "문의·기타",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "문의·기타",
+  "note": "규격 문의(광고성 문구 포함)"
+ },
+ "118": {
+  "kind": "문의·기타",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "문의·기타",
+  "note": "외부 행사 협력 요청"
+ },
+ "120": {
+  "kind": "문의·기타",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [
+   7
+  ],
+  "targets": [],
+  "linkable": false,
+  "theme": "시간표 보기",
+  "note": "시간대별 프로그램 목록 요청"
+ },
+ "125": {
+  "kind": "문의·기타",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "문의·기타",
+  "note": "업체 제안"
+ },
+ "126": {
+  "kind": "문의·기타",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시간표 보기",
+  "note": "아쿠아워크 운영시간 문의"
+ },
+ "127": {
+  "kind": "새종목",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "새 종목",
+  "note": "서핑 패들(업체 제안)"
+ },
+ "128": {
+  "kind": "시설·운영",
+  "groups": [
+   "아쿠아로빅"
+  ],
+  "days": [
+   "월",
+   "수",
+   "금"
+  ],
+  "band": "낮",
+  "hours": [
+   12
+  ],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "레인 자리다툼(98과 같은 글)"
+ },
+ "129": {
+  "kind": "새종목",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "level": "마스터즈",
+  "keyword": "마스터즈",
+  "alts": [
+   {
+    "targets": [
+     "성인"
+    ]
+   },
+   {
+    "targets": [
+     "초등"
+    ]
+   }
+  ],
+  "note": "성인반·어린이반 마스터즈 각 1개",
+  "alts_label": "성인반 / 어린이반",
+  "alts_all": true
+ },
+ "130": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   19
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바|로빅"
+ },
+ "131": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   20,
+   21
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "초급"
+ },
+ "132": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "기초·초급·중급",
+  "note": "주3·주2회 운영 제안"
+ },
+ "133": {
+  "kind": "새종목",
+  "groups": [
+   "테니스"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "실내 테니스 강좌",
+  "keyword": "실내"
+ },
+ "134": {
+  "kind": "새종목",
+  "groups": [
+   "펜싱"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "keyword": "펜싱"
+ },
+ "135": {
+  "kind": "대상변경",
+  "groups": [
+   "수영"
+  ],
+  "band": "오전",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "여성전용 시간대",
+  "mode": "change",
+  "keyword": "여성",
+  "note": "여성전용 시간대를 남녀 모두 받도록 바꿔 달라는 요청 — 지금 그 시간대 여성전용 강좌를 셈",
+  "t0_range": [
+   540,
+   710
+  ],
+  "days_any": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ]
+ },
+ "136": {
+  "kind": "시간 변경",
+  "groups": [
+   "러닝·워킹"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "출근 전 반",
+  "note": "러닝크루 06:30 시작을 늦춰 달라는 요청 — 지금 06:30 시작 러닝 강좌를 셈",
+  "mode": "change",
+  "unchecked": "희망 시작 시각은 원문에 없음",
+  "keyword_label": "'06:30 러닝크루'",
+  "keyword": "러닝",
+  "t0_range": [
+   390,
+   390
+  ]
+ },
+ "137": {
+  "kind": "재개설",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "유아"
+  ],
+  "linkable": false,
+  "theme": "없어진 강좌 다시",
+  "note": "화재 전 쥬니어 돌봄 아카데미"
+ },
+ "138": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바"
+ },
+ "139": {
+  "kind": "시간대추가",
+  "groups": [
+   "줌바·에어로빅"
+  ],
+  "days": [
+   "월",
+   "화",
+   "수",
+   "목",
+   "금"
+  ],
+  "band": "저녁",
+  "hours": [
+   18,
+   19,
+   20,
+   21
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "keyword": "줌바"
+ },
+ "140": {
+  "kind": "문의·기타",
+  "groups": [],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시간표 보기",
+  "note": "시간대별 수강 인원 공개 요청(광고성 문구 포함)"
+ },
+ "141": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "t0_range": [
+   1200,
+   1439
+  ],
+  "unchecked": "'신규'가 입문반을 뜻하는지는 확인하지 않음 — 20시 이후 시작하는 수영 강좌 전체를 셈"
+ },
+ "142": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "신기초",
+  "t0_range": [
+   360,
+   1079
+  ],
+  "note": "오전 또는 낮 시간대 성인 수영 신기초"
+ },
+ "143": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 입문반 부족",
+  "level": "신기초",
+  "note": "추첨 등록 제안"
+ },
+ "144": {
+  "kind": "새종목",
+  "groups": [
+   "건강체조·시니어"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "시니어"
+  ],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "시니어 인지결합운동",
+  "keyword": "인지"
+ },
+ "146": {
+  "kind": "시간대추가",
+  "groups": [
+   "댄스"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [
+   19
+  ],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "note": "훌라댄스",
+  "keyword": "훌라"
+ },
+ "147": {
+  "kind": "새종목",
+  "groups": [
+   "댄스",
+   "음악·교양"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "새 종목",
+  "note": "방송댄스·피아노",
+  "keyword": "방송댄스|피아노"
+ },
+ "148": {
+  "kind": "정원·반증설",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [
+   "초등"
+  ],
+  "linkable": true,
+  "theme": "어린이 수영",
+  "keyword": "^(?!.*학교단체)",
+  "keyword_label": "학교단체 프로그램 제외"
+ },
+ "149": {
+  "kind": "시간대추가",
+  "groups": [
+   "필라테스"
+  ],
+  "days": [
+   "화",
+   "목"
+  ],
+  "band": "오전",
+  "hours": [
+   8
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "출근 전 반",
+  "keyword": "필라테스"
+ },
+ "150": {
+  "kind": "시설·운영",
+  "groups": [
+   "필라테스",
+   "요가"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "강단 설치"
+ },
+ "152": {
+  "kind": "재개설",
+  "groups": [
+   "음악·교양"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": true,
+  "theme": "없어진 강좌 다시",
+  "note": "노래교실(답변: 수영장 프로그램)",
+  "keyword": "노래|가요"
+ },
+ "153": {
+  "kind": "시간대추가",
+  "groups": [
+   "요가"
+  ],
+  "days": [],
+  "band": "저녁",
+  "hours": [],
+  "targets": [
+   "성인"
+  ],
+  "linkable": true,
+  "theme": "직장인 저녁반",
+  "note": "저녁 요가 주5일반·여러 요일반 — 해석: 지금 있는 월수금 저녁반 밖의 요일 구성(주5일·화목 등)",
+  "keyword": "요가",
+  "days_not": [
+   "월수금"
+  ]
+ },
+ "154": {
+  "kind": "시설·운영",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": null,
+  "hours": [],
+  "targets": [],
+  "linkable": false,
+  "theme": "시설",
+  "note": "오리발·스노클 연습"
+ },
+ "155": {
+  "kind": "시간대추가",
+  "groups": [
+   "수영"
+  ],
+  "days": [],
+  "band": "낮",
+  "hours": [
+   14,
+   15
+  ],
+  "targets": [],
+  "linkable": true,
+  "theme": "수영 시간대",
+  "note": "14·15시 월 자유수영",
+  "keyword": "월\\s?자유수영",
+  "keyword_label": "'월자유수영'"
+ }
 }

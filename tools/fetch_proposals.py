@@ -1,5 +1,6 @@
 """한국체육산업개발 '프로그램운영제안' 게시판(공개)을 목록→상세 순서로 내려받아 raw HTML로 저장한다.
-요청 사이 1초 쉼. 사용: python3 fetch_proposals.py <저장폴더>"""
+요청 사이 1초 쉼. 이미 받은 글은 건너뛰되, 답변이 끝나지 않았던 글은 다시 받는다.
+사용: python3 fetch_proposals.py <저장폴더>"""
 import os, re, sys, time, urllib.request
 OUT = sys.argv[1]; os.makedirs(OUT, exist_ok=True)
 BASE = "https://www.ksponco.or.kr"
@@ -18,6 +19,9 @@ while True:
 print("list pages", page - 1, "ids", len(ids))
 for i in ids:
     p = os.path.join(OUT, f"post_{int(i):04d}.html")
-    if os.path.exists(p): continue
+    # 이미 받은 글도 답변이 끝나지 않았던 글('논의중'·답변 없음)은 다시 받아 새 답변을 반영한다
+    if os.path.exists(p):
+        old = open(p, encoding="utf-8", errors="ignore").read()
+        if ("논의완료" in old or "추진완료" in old) and "답변" in old: continue
     open(p, "w").write(get(f"{BASE}/programProposal/{i}?mid=a10201060000")); time.sleep(1)
 print("done")
