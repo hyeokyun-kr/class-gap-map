@@ -43,9 +43,9 @@
         <div class="board-head">
           <p id="board-caption" class="caption"></p>
           <ul class="legend">
-            <li><i class="sw sw-now"></i>지금 시간표에 있음</li>
+            <li><i class="sw sw-now"></i>최근 공개 시간표에 있음</li>
             <li><i class="sw sw-past"></i>예전에만 있었음</li>
-            <li><i class="sw sw-none"></i>자료 기간 동안 없음</li>
+            <li><i class="sw sw-none"></i>확인한 기간 동안 없음</li>
             <li><i class="sw sw-ask"></i>그 시간대를 바란 제안</li>
           </ul>
         </div>
@@ -58,10 +58,10 @@
   <!-- 2. 제안 검토 -->
   <section id="view-review" class="view" hidden>
     <div class="review-tools">
-      <select id="r-center"></select>
-      <select id="r-state"></select>
-      <select id="r-verdict"></select>
-      <input id="r-search" type="search" placeholder="제목으로 찾기">
+      <select id="r-center" aria-label="센터로 거르기"></select>
+      <select id="r-state" aria-label="처리상태로 거르기"></select>
+      <select id="r-verdict" aria-label="근거 판정으로 거르기"></select>
+      <input id="r-search" type="search" placeholder="제목으로 찾기" aria-label="제목으로 찾기">
     </div>
     <div class="review-grid">
       <ol id="r-list" class="r-list"></ol>
