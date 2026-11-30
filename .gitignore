@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+build/
+data/원본/*.csv
+data/제안게시판/raw/
+data/제안게시판/proposals.json
