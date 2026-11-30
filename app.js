@@ -1,0 +1,414 @@
+/* 강좌 빈칸 지도 — 서버 없이 data.js(window.DATA)만 읽는다. */
+(function () {
+  "use strict";
+  const D = window.DATA;
+  const CEN = D.meta.centers;
+  const DAYS = ["월", "화", "수", "목", "금", "토", "일"];
+  const HOURS = []; for (let h = 6; h <= 22; h++) HOURS.push(h);
+  const BANDS = [["새벽", 6, 7], ["오전", 8, 11], ["낮", 12, 17], ["저녁", 18, 22]];
+  const KIDS = new Set(["초등", "유아", "청소년", "연령지정"]);
+  const BOARD_URL = "https://www.ksponco.or.kr/programProposal?mid=a10201060000";
+  const $ = (s, el) => (el || document).querySelector(s);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const ym = (m) => { if (!m) return ""; const [y, mm] = m.split("-"); return `${y}년 ${+mm}월`; };
+  const hhmm = (t) => `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
+  const won = (n) => (n ? n.toLocaleString("ko-KR") + "원" : "금액 없음");
+  const short = (name) => name.replace("올림픽스포츠센터", "").replace("올림픽공원스포츠센터", "올림픽공원스포츠센터");
+  const cname = (i) => CEN[i].name;
+  const bandOf = (h) => (BANDS.find((b) => h >= b[1] && h <= b[2]) || [""])[0];
+
+  // 원본 배열 → 객체
+  const CLASSES = D.classes.map((c) => ({ ci: c[0], group: c[1], name: c[2], t0: c[3], t1: c[4], days: c[5], opt: c[6], targets: c[7], levels: c[8], cap: c[9], price: c[10], closed: c[11] }));
+  const SLOTS = D.slots.map((s) => ({ ci: s[0], group: s[1], t0: s[2], days: s[3], runs: s[4], n: s[5], alive: !!s[6], closed: !!s[7], targets: s[8], name: s[9] }));
+  const DESC = (D.desc || []).map((d) => ({ ci: d[0], group: d[1], name: d[2], text: d[3], url: d[4] }));
+  const PROPS = D.proposals.slice().sort((a, b) => (a.date < b.date ? 1 : -1));
+  const PBYID = Object.fromEntries(PROPS.map((p) => [p.id, p]));
+
+  function targetOk(t, want) {
+    if (!want) return true;
+    const s = new Set(t || []);
+    const kidsOnly = s.size > 0 && [...s].every((x) => KIDS.has(x));
+    if (want === "성인" || want === "시니어") return !kidsOnly;
+    if (want === "초등") return [...s].some((x) => KIDS.has(x));
+    return true;
+  }
+
+  /* ---------------- 1. 시간표 찾기 ---------------- */
+  const st = { group: "줌바·에어로빅", center: "1", target: "", sel: null, band: null };
+  const qg = $("#q-group"), qc = $("#q-center"), qt = $("#q-target");
+  const groupsWithProps = new Set(PROPS.flatMap((p) => p.groups || []));
+  const groups = D.meta.groups.filter((g) => g !== "기타");
+  qg.innerHTML = groups.map((g) => `<option${g === st.group ? " selected" : ""}>${esc(g)}</option>`).join("");
+  qc.innerHTML = `<option value="all">4개 센터 모두</option>` + CEN.map((c, i) => `<option value="${i}"${String(i) === st.center ? " selected" : ""}>${esc(c.name)}</option>`).join("");
+  const PRESETS = [
+    ["직장인 저녁 줌바·에어로빅", { group: "줌바·에어로빅", center: "1", target: "성인", sel: { d: 1, h: 19 } }],
+    ["분당 저녁 요가", { group: "요가", center: "2", target: "성인", sel: { d: 1, h: 19 } }],
+    ["올림픽수영장 수영", { group: "수영", center: "0", target: "성인", sel: { d: 0, h: 20 } }],
+    ["일산 저녁 댄스", { group: "댄스", center: "3", target: "성인", sel: { d: 1, h: 19 } }],
+  ];
+  $("#presets").innerHTML = `<span>이런 경우를 보세요</span>` + PRESETS.map((p, i) => `<button type="button" data-p="${i}">${esc(p[0])}</button>`).join("");
+  $("#presets").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-p]"); if (!b) return;
+    Object.assign(st, PRESETS[+b.dataset.p][1], { band: null });
+    qg.value = st.group; qc.value = st.center; qt.value = st.target; renderFind();
+  });
+  [qg, qc, qt].forEach((el) => el.addEventListener("change", () => { st.group = qg.value; st.center = qc.value; st.target = qt.value; st.sel = null; st.band = null; renderFind(); }));
+
+  const inCenter = (ci) => st.center === "all" || String(ci) === st.center;
+  const nowAt = (d, h) => CLASSES.filter((c) => c.group === st.group && inCenter(c.ci) && targetOk(c.targets, st.target) && c.days.includes(DAYS[d]) && Math.floor(c.t0 / 60) === h);
+  const pastAt = (d, h) => SLOTS.filter((s) => !s.alive && s.group === st.group && inCenter(s.ci) && targetOk(s.targets, st.target) && s.days.includes(DAYS[d]) && Math.floor(s.t0 / 60) === h);
+  function propTargetOk(p) {
+    const t = p.targets || [];
+    if (!st.target || !t.length) return true;
+    if (st.target === "초등") return t.some((x) => ["초등", "청소년", "유아"].includes(x));
+    return t.some((x) => ["성인", "여성", "시니어"].includes(x));
+  }
+  // 제안 조건(대안·시작 시각 범위·요일 조건 포함)이 이 종목·시간대(·요일)에 걸리는지
+  const BAND_H = { 새벽: [6, 7], 오전: [8, 11], 낮: [12, 17], 저녁: [18, 22] };
+  function condHits(c, band, day, hour) {
+    const groups = c.groups || [];
+    if (!groups.includes(st.group)) return false;
+    const [b0, b1] = hour != null ? [hour, hour] : (BAND_H[band] || [0, 23]);
+    if (band === "주말") return c.band === "주말" || [...(c.days || []), ...(c.days_any || [])].some((d) => d === "토" || d === "일");
+    let timeOk;
+    if (c.t0_range) timeOk = c.t0_range[0] <= b1 * 60 + 59 && c.t0_range[1] >= b0 * 60;
+    else if ((c.hours || []).length) timeOk = c.hours.some((h) => h >= b0 && h <= b1);
+    else if (c.band) timeOk = c.band === band || (c.band === "오전" && band === "새벽");
+    else return false; // 시간 조건이 없는 제안은 시간대 칸에 올리지 않음
+    if (!timeOk) return false;
+    if (day != null) {
+      const dd = DAYS[day];
+      if ((c.days || []).length && !c.days.includes(dd)) return false;
+      if ((c.days_any || []).length && !c.days_any.includes(dd)) return false;
+    }
+    return true;
+  }
+  function propHits(p, band, day, hour) {
+    if (p.alts) { const base = { ...p }; delete base.alts; return p.alts.some((a) => condHits({ ...base, ...a, groups: a.groups || p.groups }, band, day, hour)); }
+    return condHits(p, band, day, hour);
+  }
+  function propsFor(band, day, hour) {
+    return PROPS.filter((p) => p.linkable && p.mode !== "change" && (st.center === "all" || p.center === cname(+st.center)) && propTargetOk(p) && propHits(p, band, day, hour));
+  }
+
+  function renderFind() {
+    const cTxt = st.center === "all" ? "4개 센터" : cname(+st.center);
+    const lasts = (st.center === "all" ? CEN : [CEN[+st.center]]).map((c) => `${c.name} ${ym(c.last)}`).join(", ");
+    $("#board-caption").textContent = `${cTxt} ${st.group} 강좌의 시작 시각을 요일별로 놓았습니다. 공개 시간표 기준월: ${lasts}`;
+    let html = `<div></div>` + DAYS.map((d, i) => `<div class="bh${i > 4 ? " we" : ""}">${d}</div>`).join("");
+    const wk = propsFor("주말").length;
+    html += `<div class="ask-col">${wk ? `<button class="ask-chip" data-band="주말">주말 ${wk}</button>` : ""}</div>`;
+    let maxN = 1;
+    const cells = {};
+    HOURS.forEach((h) => DAYS.forEach((_, d) => { const n = nowAt(d, h).length; cells[d + "-" + h] = n; maxN = Math.max(maxN, n); }));
+    BANDS.forEach(([b, h0, h1]) => {
+      html += `<div class="band-sep"><span class="band-name">${b}</span></div>`;
+      for (let h = h0; h <= h1; h++) {
+        html += `<div class="hr">${h}시</div>`;
+        DAYS.forEach((_, d) => {
+          const n = cells[d + "-" + h];
+          const past = !n && pastAt(d, h).length > 0;
+          const lvl = n ? (n / maxN < 0.34 ? " l1" : n / maxN < 0.67 ? " l2" : "") : "";
+          const sel = st.sel && st.sel.d === d && st.sel.h === h;
+          const label = `${DAYS[d]}요일 ${h}시대, ${n ? `강좌 ${n}개` : past ? "예전에만 있었음" : "강좌 없음"}`;
+          html += `<button class="c${n ? " now" + lvl : past ? " past" : ""}" data-d="${d}" data-h="${h}" aria-label="${label}" aria-selected="${sel}">${n || ""}</button>`;
+        });
+        const k = h === h0 ? propsFor(b).length : 0;
+        html += `<div class="ask-col">${k ? `<button class="ask-chip" data-band="${b}">제안 ${k}</button>` : ""}</div>`;
+      }
+    });
+    $("#board").innerHTML = html;
+    if (!st.sel && !st.band) {
+      // 처음 열면 제안이 가장 많은 시간대의 빈칸 하나를 골라 보여 준다
+      const best = BANDS.map(([b, h0]) => [b, h0, propsFor(b).length]).sort((a, b) => b[2] - a[2])[0];
+      if (best && best[2]) { const h = best[1] + (best[0] === "저녁" ? 1 : 0); st.sel = { d: 1, h }; }
+      else st.sel = { d: 0, h: 19 };
+      $("#board").querySelector(`[data-d="${st.sel.d}"][data-h="${st.sel.h}"]`)?.setAttribute("aria-selected", "true");
+    }
+    st.band ? renderBand(st.band) : renderCell(st.sel.d, st.sel.h);
+  }
+  $("#board").addEventListener("click", (e) => {
+    const c = e.target.closest(".c"); const chip = e.target.closest(".ask-chip");
+    if (c) { st.sel = { d: +c.dataset.d, h: +c.dataset.h }; st.band = null; $("#board").querySelectorAll(".c").forEach((x) => x.setAttribute("aria-selected", x === c)); renderCell(st.sel.d, st.sel.h); }
+    if (chip) { st.band = chip.dataset.band; renderBand(st.band); }
+  });
+
+  function classLine(c) {
+    return `<li><span class="who">${esc(cname(c.ci))}</span> ${hhmm(c.t0)}~${hhmm(c.t1)} ${esc(c.days)}${c.opt ? `(${esc(c.opt)})` : ""}<span class="meta">${esc(c.name)} · 정원 ${c.cap ?? "-"}명 · ${won(c.price)}</span></li>`;
+  }
+  function propLine(p) {
+    return `<li><a href="#" data-goto="${p.id}">${esc(p.title)}</a><span class="meta">${esc(p.center)} · ${p.date} · ${esc(p.state)}</span></li>`;
+  }
+
+  function renderCell(d, h) {
+    const now = nowAt(d, h), past = pastAt(d, h);
+    const band = bandOf(h);
+    const asksBand = propsFor(band, d);
+    const exact = (p) => (p.hours || []).length || p.t0_range || (p.alts || []).some((a) => a.t0_range || (a.hours || []).length);
+    const asks = asksBand.filter((p) => exact(p) && propHits(p, band, d, h));
+    const asksWide = asksBand.filter((p) => !exact(p));
+    const sameHourOther = DAYS.map((_, dd) => dd).filter((dd) => dd !== d && nowAt(dd, h).length).map((dd) => DAYS[dd]);
+    const near = [h - 1, h + 1].filter((x) => x >= 6 && x <= 22 && nowAt(d, x).length).map((x) => `${x}시`);
+    let html = `<h2>${DAYS[d]}요일 ${h}시대 · ${esc(st.group)}</h2><p class="sub">${st.center === "all" ? "4개 센터" : esc(cname(+st.center))} · ${st.target ? esc(qt.selectedOptions[0].text) : "누구나"}</p>`;
+    const ds = DESC.filter((x) => x.group === st.group && inCenter(x.ci));
+    if (ds.length) html += `<details class="desc"><summary>센터가 소개하는 ${esc(st.group)} 강좌 ${ds.length}개</summary><ul class="list">${ds.slice(0, 6).map((x) => `<li><span class="who">${esc(x.name)}</span> <span class="meta">${esc(cname(x.ci))}</span>${esc(x.text)}</li>`).join("")}</ul></details>`;
+    if (now.length) {
+      html += `<span class="verdict v-now">지금 시간표에 ${now.length}개 있어요</span><ul class="list">${now.slice(0, 12).map(classLine).join("")}</ul>`;
+    } else {
+      html += `<span class="verdict ${past.length ? "v-past" : "v-none"}">${past.length ? "지금은 없고, 예전에 있었어요" : "자료 기간 동안 한 번도 없었어요"}</span>`;
+      if (past.length) {
+        html += `<ul class="list">${past.slice(0, 8).map((s) => `<li><span class="who">${esc(cname(s.ci))}</span> ${hhmm(s.t0)} ${esc(s.days)}<span class="meta">${esc(s.name)} · ${s.runs.map((r) => `${ym(r[0])}~${ym(r[1])}`).join(", ")}${s.closed ? " · 강좌명에 '폐강' 표시" : ""}</span></li>`).join("")}</ul>`;
+      } else {
+        const span = (st.center === "all" ? CEN : [CEN[+st.center]]).map((c) => `${c.name} ${ym(c.reliable_from)}~${ym(c.last)}`).join(", ");
+        html += `<p class="hint">확인한 기간: ${esc(span)}</p>`;
+      }
+      if (sameHourOther.length || near.length) {
+        html += `<h3>가까운 대안</h3><ul class="list">`;
+        if (sameHourOther.length) html += `<li>같은 ${h}시대, 다른 요일: ${sameHourOther.join("·")}</li>`;
+        if (near.length) html += `<li>같은 ${DAYS[d]}요일, 앞뒤 시간: ${near.join("·")}</li>`;
+        html += `</ul>`;
+      }
+    }
+    html += `<h3>${h}시를 콕 집어 바란 제안 ${asks.length}건</h3>`;
+    html += asks.length ? `<ul class="list">${asks.slice(0, 8).map(propLine).join("")}</ul>` : `<p class="hint">이 시각을 적은 제안은 없습니다.</p>`;
+    if (asksWide.length) html += `<h3>'${band}' 시간대 전체를 바란 제안 ${asksWide.length}건</h3><ul class="list">${asksWide.slice(0, 8).map(propLine).join("")}</ul>`;
+    if (!now.length) {
+      const opts = st.center === "all" ? CEN.map((c, i) => `<option value="${i}">${esc(c.name)}</option>`).join("") : "";
+      html += `<h3>근거를 붙여 제안하기</h3>`;
+      html += opts ? `<label class="hint">어느 센터에 낼까요? <select id="draft-center">${opts}</select></label>` : "";
+      html += `<div class="btn-row"><button class="btn btn-main" id="make-draft" type="button">제안 글 만들기</button></div><div id="draft-box"></div>`;
+    }
+    $("#cell").innerHTML = html;
+    $("#make-draft")?.addEventListener("click", () => {
+      const ci = st.center === "all" ? +$("#draft-center").value : +st.center;
+      const txt = draftText(ci, d, h);
+      $("#draft-box").innerHTML = `<textarea class="draft" id="draft">${esc(txt)}</textarea>
+        <div class="btn-row"><button class="btn btn-line" id="copy-draft" type="button">글 복사</button><a class="btn btn-line" href="${BOARD_URL}" target="_blank" rel="noopener">기관 제안 게시판 열기</a></div>
+        <p class="hint">복사한 글을 기관 '프로그램운영제안' 게시판에 붙여 넣으면 됩니다. 이 도구는 글을 대신 올리지 않습니다.</p>`;
+      const ta = $("#draft"); ta.style.height = ta.scrollHeight + 4 + "px";
+      $("#copy-draft").addEventListener("click", () => copy($("#draft").value, $("#copy-draft"), "복사했어요"));
+    });
+  }
+
+  function draftText(ci, d, h) {
+    const c = CEN[ci];
+    const here = CLASSES.filter((x) => x.ci === ci && x.group === st.group && targetOk(x.targets, st.target));
+    const times = [...new Set(here.map((x) => `${hhmm(x.t0)} ${x.days}`))].sort().slice(0, 8);
+    const past = SLOTS.filter((s) => !s.alive && s.ci === ci && s.group === st.group && targetOk(s.targets, st.target) && s.days.includes(DAYS[d]) && Math.floor(s.t0 / 60) === h);
+    const keep = SLOTS.filter((s) => s.alive && s.ci === ci && s.group === st.group && targetOk(s.targets, st.target) && Math.floor(s.t0 / 60) === h).sort((a, b) => b.n - a.n)[0];
+    const asks = PROPS.filter((p) => p.linkable && p.mode !== "change" && p.center === c.name && propTargetOk(p) && propHits(p, bandOf(h), d));
+    const others = CEN.map((cc, i) => [i, CLASSES.filter((x) => x.ci === i && i !== ci && x.group === st.group && targetOk(x.targets, st.target) && x.days.includes(DAYS[d]) && Math.floor(x.t0 / 60) === h)]).filter((x) => x[1].length);
+    const L = [];
+    L.push(`${c.name}에 ${st.group} ${DAYS[d]}요일 ${h}시대 강좌 개설을 제안합니다.`);
+    L.push("");
+    L.push(`- ${ym(c.last)} 공개 시간표 기준, 이 센터의 ${st.group} 강좌는 ${times.length ? times.join(", ") + (here.length > times.length ? " 등" : "") + "에 있고" : "없고"}, ${DAYS[d]}요일 ${h}시대에는 없습니다.`);
+    if (past.length) L.push(`- 이 시간대에는 예전에 ${past.map((s) => `'${s.name}'(${s.runs.map((r) => `${ym(r[0])}~${ym(r[1])}`).join(", ")})`).join(", ")}이 있었습니다.`);
+    else L.push(`- 공개 자료로 확인한 기간(${ym(c.reliable_from)}~${ym(c.last)}) 동안 이 시간대에 같은 종목 강좌는 없었습니다.`);
+    if (keep) L.push(`- 같은 ${h}시대에 ${keep.days} 반('${keep.name}')은 ${ym(keep.runs[keep.runs.length - 1][0])}부터 ${ym(c.last)}까지 이어지고 있습니다. 다른 요일에도 같은 시간대 수요가 있을 수 있습니다.`);
+    if (asks.length) L.push(`- 이 게시판에 같은 종목의 ${bandOf(h)} 시간대를 바란 제안이 ${asks.length}건 있었습니다(가장 최근 ${asks[0].date}).`);
+    if (others.length) L.push(`- 다른 센터에는 같은 요일·시간대 강좌가 있습니다: ${others.map(([i, xs]) => `${CEN[i].name} ${xs.length}개`).join(", ")}.`);
+    L.push("");
+    L.push(`근거: 한국체육산업개발주식회사_${c.dataset_title}(공공데이터포털 ${c.dataset}), 프로그램운영제안 게시판 공개 목록. '강좌 빈칸 지도'로 정리함.`);
+    return L.join("\n");
+  }
+
+  function renderBand(b) {
+    const asks = propsFor(b);
+    $("#cell").innerHTML = `<h2>${esc(st.group)} · ${b} 시간대를 바란 제안</h2><p class="sub">${st.center === "all" ? "4개 센터" : esc(cname(+st.center))} · ${asks.length}건</p><ul class="list">${asks.map(propLine).join("")}</ul><p class="hint">제목을 누르면 '제안 검토'에서 근거 메모를 봅니다.</p>`;
+  }
+
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest("[data-goto]"); if (!a) return;
+    e.preventDefault(); showView("review"); selectProp(+a.dataset.goto);
+  });
+
+  function copy(text, btn, done) {
+    const ok = () => { const t = btn.textContent; btn.textContent = done; setTimeout(() => (btn.textContent = t), 1600); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(ok, () => fallback());
+    else fallback();
+    function fallback() { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); ok(); } catch (_) {} ta.remove(); }
+  }
+
+  /* ---------------- 2. 제안 검토 ---------------- */
+  const VERDICT_CLASS = { "제안 뒤 새로 생긴 강좌 있음": "v-new", "자료 기간 내내 공개 시간표에 없음": "v-none", "지금은 없음 · 예전에 있었음": "v-past", "제안 때 이미 같은 조건 강좌 있음": "v-now", "지금은 같은 조건 강좌 있음": "v-now", "제안 때 있었고 지금은 없음": "v-past", "바꿔 달라는 강좌가 지금도 그대로": "v-none", "바꿔 달라는 조건의 강좌가 지금은 없음": "v-new", "그 조건의 강좌가 자료에 없음": "v-past", "공개 자료로 확인할 수 없는 제안": "v-past", "요청한 반 중 일부만 지금 있음": "v-past" };
+  const VERDICT_LABEL = { "제안 뒤 새로 생긴 강좌 있음": "제안 뒤 새 강좌가 보임", "자료 기간 내내 공개 시간표에 없음": "자료 기간 내내 없음", "지금은 없음 · 예전에 있었음": "예전에만 있었음", "제안 때 이미 같은 조건 강좌 있음": "제안 때 이미 있었음", "지금은 같은 조건 강좌 있음": "지금은 있음", "제안 때 있었고 지금은 없음": "제안 때 있었고 지금은 없음", "바꿔 달라는 강좌가 지금도 그대로": "바꿔 달라는 강좌가 지금도 그대로", "바꿔 달라는 조건의 강좌가 지금은 없음": "바꿔 달라는 강좌가 지금은 없음", "그 조건의 강좌가 자료에 없음": "그 조건의 강좌가 자료에 없음", "공개 자료로 확인할 수 없는 제안": "공개 자료로 확인 불가", "요청한 반 중 일부만 지금 있음": "요청한 반 중 일부만 있음", "강좌 시간표로 확인할 수 없는 제안": "시설·운영 제안", "종목 자료 없음": "공개 자료에 없는 종목" };
+  const rc = $("#r-center"), rs = $("#r-state"), rv = $("#r-verdict"), rq = $("#r-search");
+  rc.innerHTML = `<option value="">센터 전체</option>` + CEN.map((c) => `<option>${esc(c.name)}</option>`).join("");
+  rs.innerHTML = `<option value="">처리상태 전체</option>` + ["논의중", "논의완료", "추진완료"].map((s) => `<option>${s}</option>`).join("");
+  rv.innerHTML = `<option value="">근거 판정 전체</option>` + Object.keys(VERDICT_LABEL).map((v) => `<option value="${esc(v)}">${esc(VERDICT_LABEL[v])}</option>`).join("");
+  let curId = null;
+  [rc, rs, rv].forEach((el) => el.addEventListener("change", renderList)); rq.addEventListener("input", renderList);
+
+  function renderList() {
+    const q = rq.value.trim();
+    const xs = PROPS.filter((p) => (!rc.value || p.center === rc.value) && (!rs.value || p.state === rs.value) && (!rv.value || p.verdict === rv.value) && (!q || p.title.includes(q)));
+    $("#r-list").innerHTML = xs.map((p) => `<li><button type="button" data-id="${p.id}" aria-current="${p.id === curId}"><span class="r-title">${esc(p.title)}</span><span class="r-meta">${esc(p.center)} · ${p.date} · ${esc(p.state)} <span class="tag ${VERDICT_CLASS[p.verdict] || "v-past"}">${esc(VERDICT_LABEL[p.verdict] || p.verdict)}</span></span></button></li>`).join("") || `<li><p class="hint" style="padding:12px 14px">조건에 맞는 제안이 없습니다. 거르기 조건을 풀어 보세요.</p></li>`;
+  }
+  $("#r-list").addEventListener("click", (e) => { const b = e.target.closest("button[data-id]"); if (b) selectProp(+b.dataset.id); });
+
+  function cBrief(x) { return `${hhmm0(x.time)} ${esc(x.days)} '${esc(x.name)}'`; }
+  function hhmm0(t) { return esc(t.split("~")[0]); }
+  function spansTxt(sp) { return (sp || []).map((r) => (r[0] === r[1] ? ym(r[0]) : `${ym(r[0])}~${ym(r[1])}`)).join(", "); }
+  function condTxt(p) {
+    const a = [];
+    (p.groups || []).forEach((g) => a.push(g));
+    if ((p.days || []).length) a.push(p.days.join(""));
+    if ((p.days_any || []).length) a.push(`${p.days_any.join("")} 중 하루 이상`);
+    if ((p.days_not || []).length) a.push(`${p.days_not.join("·")}반 제외`);
+    if (p.t0_range) a.push(`${hhmm(p.t0_range[0])}~${hhmm(p.t0_range[1])} 시작`);
+    else if ((p.hours || []).length) a.push(p.hours.map((h) => h + "시").join("·"));
+    else if (p.band) a.push(p.band);
+    if (p.alts && p.alts_label) a.push((p.alts_all ? "모두 필요: " : "대안(하나라도): ") + p.alts_label);
+    else if (p.alts) a.push("대안: " + p.alts.map((x) => [x.keyword ? `'${x.keyword}'` : "", (x.days_any || []).join(""), x.t0_range ? hhmm(x.t0_range[0]) + (x.t0_range[1] !== x.t0_range[0] ? "~" + hhmm(x.t0_range[1]) : "") : "", (x.targets || []).join("")].filter(Boolean).join(" ")).join(" / "));
+    if (p.regular) a.push("방학특강 제외");
+    (p.targets || []).forEach((t) => a.push(t));
+    if (p.level) a.push(p.level);
+    if (p.keyword) a.push(`강좌명 조건: ${p.keyword_label || kwText(p.keyword)}`);
+    return a;
+  }
+
+  function kwText(k) {
+    // 정규식을 사람이 읽는 말로: (?=.*A)(?=.*B) → A 그리고 B, A.*B|B.*A → A와 B, | → 또는
+    const ands = [...k.matchAll(/\(\?=\.\*\(?([^)]*)\)?\)/g)].map((m) => m[1].replace(/\|/g, "·"));
+    if (ands.length) return ands.map((x) => `'${x}'`).join(" 그리고 ");
+    const pair = k.match(/^([^.|()]+)\.\*\(?([^)]+?)\)?\|/);
+    if (pair) return `'${pair[1]}'와 '${pair[2].replace(/\|/g, "·")}' 함께`;
+    return k.replace(/\\s\?| \?|\?/g, "").replace(/:\?/g, ":").split("|").map((x) => `'${x}'`).join(" 또는 ");
+  }
+
+  function selectProp(id) {
+    curId = id; renderList();
+    const p = PBYID[id]; if (!p) return;
+    const c = CEN.find((x) => x.name === p.center);
+    let h = `<h2>${esc(p.title)}</h2><p class="sub">${esc(p.center)} · 제안일 ${p.date} · 게시판 처리상태 ${esc(p.state)} · <a href="${esc(p.url)}" target="_blank" rel="noopener">원문 보기</a></p>`;
+    h += `<span class="verdict ${VERDICT_CLASS[p.verdict] || "v-past"}">${esc(VERDICT_LABEL[p.verdict] || p.verdict)}</span>`;
+    h += `<div class="cond">${condTxt(p).map((x) => `<span>${esc(x)}</span>`).join("")}${p.note ? `<span>${esc(p.note)}</span>` : ""}</div>`;
+    if (p.unchecked) h += `<p class="hint">확인하지 못한 조건: ${esc(p.unchecked)}</p>`;
+    if (p.mode === "change") h += `<p class="hint">이 제안은 지금 있는 강좌를 바꿔 달라는 요청입니다. 아래 '같은 조건 강좌'는 바꿔 달라는 대상 강좌를 셉니다.</p>`;
+    const facts = [];
+    if (p.linkable && p.month_last) {
+      if (p.reliable_at_proposal === false) facts.push(["자료 주의", `${esc(p.center)} 공개 자료는 ${ym(c.reliable_from)}부터 촘촘합니다. 제안 당시(${ym(p.month_at_proposal)}) 시간표는 일부만 확인됩니다.`]);
+      if (p.after_cutoff) facts.push(["제안 당시", `제안한 달(${ym(p.date.slice(0, 7))})의 공개 시간표는 아직 자료에 없습니다. 아래 '지금'이 가장 최근 자료입니다.`]);
+      else facts.push([`제안 당시 (${ym(p.month_at_proposal)} 공개 시간표)`, p.n_at_proposal ? `같은 조건 강좌 ${p.n_at_proposal}개: ${p.at_proposal.slice(0, 4).map(cBrief).join(", ")}` : "같은 조건 강좌 없음"]);
+      facts.push([`지금 (${ym(p.month_last)} 공개 시간표)`, p.n_now ? `같은 조건 강좌 ${p.n_now}개: ${p.now.slice(0, 4).map(cBrief).join(", ")}` : `같은 조건 강좌 없음 (같은 종목 전체로는 ${p.group_now}개)`]);
+      if ((p.same_time_other_days || []).length) facts.push(["같은 시간대, 다른 요일", p.same_time_other_days.slice(0, 4).map(cBrief).join(", ") + (p.n_months_any_days ? `. 요일을 따지지 않으면 이 시간대 ${esc((p.groups || [])[0])} 강좌는 ${spansTxt(p.history_any_days)} 동안 있었습니다(${p.n_months_any_days}개월).` : "")]);
+      facts.push(["같은 조건 강좌가 있던 기간", (p.history_spans || []).length ? spansTxt(p.history_spans) + ((p.closed_months || []).length ? `. 강좌명에 '폐강' 표시: ${ym(p.closed_months[0])}${p.closed_months.length > 1 ? ` 외 ${p.closed_months.length - 1}개월` : ""}` : "") : `자료 기간(${ym(c.reliable_from)}~${ym(p.month_last)}) 동안 없음`]);
+      if ((p.after_new || []).length) facts.push(["제안 뒤 새로 보인 강좌", p.after_new.slice(0, 4).map((a) => `${ym(a.month)} ${cBrief(a)}${a.until && a.until !== a.month ? ` → ${ym(a.until)}까지 공개 시간표 목록에 매달 올라 있음` : " (그달 목록에만 있음)"}${a.data_start ? " (자료가 이 달부터 촘촘해 실제 개설 시점은 더 이를 수 있음)" : ""}`).join(", ")]);
+      if (p.alt_counts && p.alts_label) {
+        const names = p.alts_label.split(" / ");
+        facts.push(["대안별 지금 강좌 수", p.alt_counts.map((x, i) => `${esc((names[i] || "대안 " + (i + 1)).replace(/ 중 하나$/, ""))} ${x.n_now}개`).join(" · ")]);
+      }
+      const oth = Object.entries(p.others || {}).filter(([, v]) => v.n);
+      facts.push(["다른 센터", oth.length ? oth.map(([k, v]) => `${esc(k)} ${v.n}개(${ym(v.month)})`).join(", ") : "다른 센터에도 같은 조건 강좌 없음"]);
+    } else {
+      facts.push(["강좌 시간표 대조", p.verdict === "종목 자료 없음" ? "공개 강좌 자료에 이 종목이 없습니다." : p.verdict === "공개 자료로 확인할 수 없는 제안" ? "강좌 자료만으로는 제안한 프로그램과 같은 강좌인지 가릴 수 없습니다." + (p.note ? ` (${esc(p.note)})` : "") : "시설·등록 방식·운영에 관한 제안이라 강좌 시간표로 확인할 수 없습니다."]);
+    }
+    const sg = (p.same_group || []).map((i) => PBYID[i]).filter(Boolean);
+    const sgc = sg.filter((x) => x.center === p.center);
+    const sta = (p.same_theme || []).length;
+    const linkList = (xs) => xs.slice(0, 5).map((x) => `<a href="#" data-goto="${x.id}">${esc(x.title)}</a>(${esc(x.center === p.center ? "" : x.center + ", ")}${x.date.slice(0, 7)})`).join(", ");
+    facts.push(["같은 종목·같은 바람의 제안", sg.length ? `${sg.length}건 (이 센터 ${sgc.length}건): ${linkList(sgc.concat(sg.filter((x) => x.center !== p.center)))}` : "없음"]);
+    if (sta > sg.length) facts.push([`같은 묶음 '${esc(p.theme)}' 전체`, `종목을 가리지 않으면 ${sta}건`]);
+    h += `<ul class="facts">${facts.map(([k, v]) => `<li><span class="k">${k}</span>${v}</li>`).join("")}</ul>`;
+    if (p.linkable && p.month_last) h += timeline(p, c);
+    if (p.answer) h += `<h3 style="font-size:14px;color:var(--ink-2);margin:18px 0 4px">기관 답변 (${esc(p.answer_date.slice(0, 10))})</h3><p class="answer">${esc(p.answer.slice(0, 260))}${p.answer.length > 260 ? "…" : ""}</p>`;
+    h += `<div class="btn-row"><button class="btn btn-line" id="copy-memo" type="button">검토 메모 복사</button></div>`;
+    $("#memo").innerHTML = h;
+    $("#copy-memo").addEventListener("click", () => copy(memoText(p, facts), $("#copy-memo"), "복사했어요"));
+  }
+
+  function memoText(p, facts) {
+    const strip = (s) => s.replace(/<[^>]+>/g, "");
+    const extra = [];
+    if (p.note) extra.push(`제안 요지: ${p.note}`);
+    if (p.unchecked) extra.push(`확인하지 못한 조건: ${p.unchecked}`);
+    if (p.mode === "change") extra.push("이 제안은 지금 있는 강좌를 바꿔 달라는 요청이며, 아래 '같은 조건 강좌'는 바꿔 달라는 대상 강좌를 셈.");
+    return [`[검토 메모] ${p.title} (${p.center}, ${p.date})`, `근거 판정: ${VERDICT_LABEL[p.verdict] || p.verdict}`, `조건: ${condTxt(p).join(", ")}`, ...extra, ...facts.map(([k, v]) => `- ${strip(k)}: ${strip(v)}`), `원문: ${p.url}`, `자료: 한국체육산업개발 강좌정보(공공데이터포털), 강좌 빈칸 지도`].join("\n");
+  }
+
+  function timeline(p, c) {
+    const toN = (m) => { const [y, mm] = m.split("-").map(Number); return y * 12 + mm - 1; };
+    const pm = p.date.slice(0, 7);
+    const all = [...(p.history_any_days || []).flat(), ...(p.history_spans || []).flat(), pm, c.reliable_from, p.month_last].filter(Boolean);
+    const lo = Math.min(...all.map(toN)), hi = Math.max(...all.map(toN)) + 1;
+    const W = 640, X0 = 120, X1 = W - 10, sx = (n) => X0 + ((n - lo) / Math.max(1, hi - lo)) * (X1 - X0);
+    const bar = (sp, y, col) => (sp || []).map((r) => `<rect x="${sx(toN(r[0]))}" y="${y}" width="${Math.max(2, sx(toN(r[1]) + 1) - sx(toN(r[0])))}" height="12" rx="2" fill="${col}"/>`).join("");
+    let ticks = "";
+    for (let y = Math.ceil(lo / 12); y * 12 <= hi; y++) ticks += `<line x1="${sx(y * 12)}" x2="${sx(y * 12)}" y1="14" y2="66" stroke="#E6EAEE"/><text x="${sx(y * 12) + 2}" y="78" font-size="11" fill="#7A8794">${y}</text>`;
+    const px = sx(toN(pm));
+    return `<svg class="timeline" viewBox="0 0 ${W} 84" role="img" aria-label="같은 조건 강좌가 공개 시간표에 있던 기간">
+      ${ticks}
+      <rect x="${sx(toN(c.reliable_from))}" y="16" width="${Math.max(0, sx(toN(p.month_last) + 1) - sx(toN(c.reliable_from)))}" height="48" fill="#F4F6F8"/>
+      <text x="0" y="28" font-size="12" fill="#4A5866">같은 시간대(요일 무관)</text>${bar(p.history_any_days, 18, "#BCD0EE")}
+      <text x="0" y="52" font-size="12" fill="#4A5866">제안과 같은 조건</text>${bar(p.history_spans, 42, "#1F5FBF")}
+      <line x1="${px}" x2="${px}" y1="10" y2="68" stroke="#F2C230" stroke-width="3"/><text x="${Math.min(px + 4, W - 60)}" y="11" font-size="11" fill="#6B5200">제안</text>
+    </svg><p class="hint">옅은 회색 바탕 = 자료가 촘촘한 기간(${ym(c.reliable_from)}~${ym(p.month_last)}). 노란 선 = 제안한 달.</p>`;
+  }
+
+  /* ---------------- 3. 한눈에 보기 ---------------- */
+  function renderOverview() {
+    const n = PROPS.length, link = PROPS.filter((p) => p.linkable && p.month_last);
+    const vc = (v) => PROPS.filter((p) => p.verdict === v).length;
+    const states = D.meta.proposal_states;
+    const themes = {};
+    PROPS.forEach((p) => { (themes[p.theme] = themes[p.theme] || []).push(p); });
+    const order = Object.entries(themes).sort((a, b) => b[1].length - a[1].length);
+    const heat = (k, mx) => `<span class="heat" style="background:rgba(242,194,48,${k ? 0.18 + 0.7 * (k / mx) : 0});color:${k ? "#4A3A00" : "#B6BEC7"}">${k || "·"}</span>`;
+    const mx = Math.max(...order.flatMap(([, ps]) => CEN.map((c) => ps.filter((p) => p.center === c.name).length)));
+    const adopted = PROPS.filter((p) => p.state === "추진완료");
+    let h = `<p class="ov-lead">시민 제안 ${n}건 가운데 강좌 시간표로 근거를 맞춰 볼 수 있는 제안은 ${link.length}건입니다.</p>`;
+    h += `<p class="ov-sub">${ym(PROPS[PROPS.length - 1].date.slice(0, 7))}부터 ${ym(PROPS[0].date.slice(0, 7))}까지 '프로그램운영제안' 게시판에 올라온 제안을 사람이 읽고 종목·요일·시간대·대상을 뽑은 뒤, 4개 센터 공개 강좌 자료와 맞췄습니다. 판정은 공개 시간표에 무엇이 있었는지만 말하며, 수요의 크기를 추정하지 않습니다.</p>`;
+    h += `<div class="flow">
+      <div><b>${n}</b><span>게시판 제안 (논의완료 ${states["논의완료"] || 0} · 논의중 ${states["논의중"] || 0} · 추진완료 ${states["추진완료"] || 0})</span></div>
+      <div><b>${vc("자료 기간 내내 공개 시간표에 없음")}</b><span>제안한 조건의 강좌가 자료 기간 내내 공개 시간표에 없음</span></div>
+      <div><b>${vc("제안 뒤 새로 생긴 강좌 있음")}</b><span>제안 뒤 같은 조건 강좌가 새로 보임 (인과는 따지지 않음)</span></div>
+      <div class="zero"><b>0</b><span>게시판에서 '선호도조사' 단계로 표시된 제안 (답변에 설문·가접수 언급은 있음)</span></div></div>`;
+    h += `<h2 class="ov-h">무엇을 바랐나: 제안 묶음 × 센터</h2><p class="ov-p">같은 바람이 여러 번 올라온 곳이 진하게 표시됩니다. '직장인 저녁반'과 '수영 입문반 부족'이 가장 많습니다.</p>`;
+    h += `<table class="t"><thead><tr><th>제안 묶음</th>${CEN.map((c) => `<th>${esc(c.name)}</th>`).join("")}<th>합계</th><th>자료 기간 내내 없음</th></tr></thead><tbody>`;
+    order.forEach(([t, ps]) => {
+      h += `<tr><td>${esc(t)}</td>${CEN.map((c) => `<td>${heat(ps.filter((p) => p.center === c.name).length, mx)}</td>`).join("")}<td class="n">${ps.length}</td><td class="n">${ps.filter((p) => p.verdict === "자료 기간 내내 공개 시간표에 없음").length || ""}</td></tr>`;
+    });
+    h += `</tbody></table>`;
+    h += `<h2 class="ov-h">제안이 강좌가 된 기록</h2><p class="ov-p">게시판에서 '추진완료'로 표시된 ${adopted.length}건을 공개 강좌 자료로 따라가 봤습니다. 공개 자료로 개설과 이후 유지가 확인되면, 제안이 실제 수요를 짚었다는 간접 근거가 됩니다.</p>`;
+    h += `<table class="t"><thead><tr><th>제안</th><th>센터 · 제안일</th><th>공개 자료에서 확인한 것</th></tr></thead><tbody>`;
+    adopted.forEach((p) => {
+      const a = (p.after_new || [])[0];
+      const txt = a ? `${ym(a.month)} '${esc(a.name)}' ${esc(a.time)} ${esc(a.days)}가 시간표에 나타남${a.until && a.until !== a.month ? `, ${ym(a.until)}까지 공개 시간표 목록에 매달 올라 있음` : ", 그달 목록에만 있음"}${a.data_start ? " (자료 시작 시점이라 실제 개설은 더 이를 수 있음)" : ""}` : (p.n_now ? `지금 같은 조건 강좌 ${p.n_now}개 (제안 전부터 있던 시간대 포함)` : "공개 자료에서 확인되지 않음(방학 특강 등 단기 강좌일 수 있음)");
+      h += `<tr><td><a href="#" data-goto="${p.id}">${esc(p.title)}</a></td><td>${esc(p.center)}<br><span style="color:var(--ink-3)">${p.date}</span></td><td>${txt}</td></tr>`;
+    });
+    h += `</tbody></table>`;
+    h += `<h2 class="ov-h">자료 기준과 한계</h2><ul class="notes">
+      ${CEN.map((c) => `<li>${esc(c.name)}: 공개 시간표 기준월 ${ym(c.last)}, 자료가 촘촘한 시작 ${ym(c.reliable_from)} (공공데이터포털 ${c.dataset})</li>`).join("")}
+      <li>강좌 자료에는 정원만 있고 실제 수강 인원·대기 인원은 없습니다. '있다/없다/예전에 있었다'만 판단합니다.</li>
+      <li>올림픽공원스포츠센터 자료는 종목별로 몇 달에 한 번 묶음으로 올라오고, 2,137행 중 1,344행의 종료일이 9999-12-31로 열려 있습니다. 종료일이 열린 판은 같은 종목 묶음이 다음에 올라온 달의 직전 달에 끝난 것으로 보고(추정), 종료일이 적힌 판은 그 날짜를 그대로 씁니다.</li>
+      <li>강좌명에 '폐강'이 붙은 판은 공개 목록에는 올랐지만 운영되지 않은 것으로 보고 '있음' 수에서 뺐습니다.</li>
+      <li>대상 조건에서 '성인·어르신'은 성인 전용반만이 아니라 '미성년 전용이 아닌 강좌'를 뜻합니다. 대상 칸이 비어 있는 강좌는 누구나 들을 수 있다고 단정하지 않습니다.</li>
+      <li>제안 글은 제목·센터·날짜·처리상태와 우리가 뽑은 조건만 보여 주고, 본문은 기관 게시판 원문 링크로 연결합니다.</li>
+    </ul>`;
+    h += `<h2 class="ov-h">더 열리면 좋은 데이터</h2><ul class="notes">
+      <li>강좌별 월 등록 인원·대기 인원(정원 대비 마감 여부) — 빈칸이 '수요 없음'인지 '공급 없음'인지 가를 수 있습니다.</li>
+      <li>프로그램운영제안 게시판의 파일 데이터(제목·센터·처리상태·답변일) — 지금은 웹 화면에서만 볼 수 있습니다.</li>
+      <li>폐강 사유 코드(인원 미달·강사 사정·시설) — 강좌명 속 '폐강' 표시를 대신할 수 있습니다.</li>
+    </ul>`;
+    $("#ov").innerHTML = h;
+  }
+
+  /* ---------------- 공통 ---------------- */
+  function showView(v) {
+    document.querySelectorAll(".view").forEach((s) => (s.hidden = s.id !== "view-" + v));
+    document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-current", t.dataset.view === v ? "page" : "false"));
+    if (history.replaceState) history.replaceState(null, "", "#" + v);
+  }
+  document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => showView(t.dataset.view)));
+
+  $("#foot").innerHTML = `<p>한국체육산업개발(주) 2026년 공공데이터 활용 경진대회 출품작(개인). 기관 공식 서비스가 아닙니다.</p>
+    <p>자료: 공공데이터포털 한국체육산업개발주식회사 강좌정보 ${CEN.map((c) => `<a href="https://www.data.go.kr/data/${c.dataset}/fileData.do" target="_blank" rel="noopener">${c.dataset}</a>`).join(" · ")} (이용허락범위 제한 없음), 기관 누리집 프로그램운영제안 게시판 공개 목록. 자료를 구운 날 ${D.meta.built}.</p>`;
+
+  // 주소 뒤 ?prop=32 → 그 제안 메모, ?draft=1 → 첫 화면 칸의 제안 글을 펼침(기획서 그림·시연용)
+  const qs = new URLSearchParams(location.search);
+  renderFind(); renderList(); renderOverview();
+  const first = PROPS.find((p) => p.id === (+qs.get("prop") || 153)) || PROPS[0]; selectProp(first.id);
+  if (qs.get("draft") === "1") $("#make-draft")?.click();
+  if (qs.get("shot") === "panel") document.body.classList.add("shot-panel");
+  const v = (location.hash || "").slice(1); if (["find", "review", "overview"].includes(v)) showView(v);
+})();
